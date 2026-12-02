@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H3R3QF83U7.com.jnassi.pageplan"],
+        "components": [
+          { "/": "/add/*", "comment": "Share links: a book and a read-by date (Page Plan 2.0)" },
+          { "/": "/add" }
+        ]
+      }
+    ]
+  }
+}

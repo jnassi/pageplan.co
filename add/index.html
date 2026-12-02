@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A reading plan for you · Page Plan</title>
+<!-- pageplan.co/add: a shared book and read-by date (Page Plan 2.0, issue #17). With Page Plan
+     installed, the link opens the app (Universal Links, see /.well-known). Without it, this page
+     works out the plan in the browser. The book's details ride in the link; nothing is stored. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Someone shared a book and a date with you. Page Plan tells you how many pages a day to finish on time.">
+<meta name="apple-itunes-app" content="app-id=6833728486">
+<meta property="og:title" content="A reading plan for you">
+<meta property="og:description" content="How many pages a day to finish on time, with Page Plan.">
+<meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .plan { max-width: 520px; margin: 0 auto; padding: 36px 0 8px; }
+  .book { display: flex; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line);
+          border-radius: 18px; padding: 18px; }
+  .cover { width: 84px; min-width: 84px; height: 126px; border-radius: 6px; object-fit: cover;
+           background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .tile { display: flex; align-items: center; justify-content: center; font: 700 2.4rem var(--serif); color: var(--green); }
+  .book h1 { font-size: 1.6rem; margin: 0 0 2px; overflow-wrap: anywhere; }
+  .book .author { margin: 0; font-weight: 600; }
+  .book .pages { margin: 0; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 0.8rem; font-weight: 600; color: var(--green); padding: 2px 10px; border-radius: 99px;
+          background: color-mix(in srgb, var(--green) 13%, transparent); }
+  .pace { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-top: 16px; }
+  .pace .big { font: 700 3.6rem/1 var(--serif); color: var(--green); }
+  .pace .unit { font: 700 1.6rem var(--serif); margin-left: 6px; }
+  .pace .when { font-weight: 700; margin: 10px 0 0; }
+  .pace .due { color: var(--muted); margin: 2px 0 0; }
+  .pitch { text-align: center; margin: 28px 0 18px; }
+  .help { color: var(--muted); font-size: 0.92rem; text-align: center; max-width: 460px; margin: 18px auto 0; }
+  .missing { text-align: center; padding: 60px 0; }
+  [hidden] { display: none !important; }
+</style>
+<script>
+  // Count the page, not the link: titles, dates and club names stay out of analytics.
+  window.goatcounter = { path: function () { return location.pathname; } };
+</script>
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon.png" alt="">Page Plan</a>
+  <nav><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="plan" id="plan" hidden>
+  <div class="book">
+    <div class="cover tile" id="tile" aria-hidden="true"></div>
+    <img class="cover" id="cover" alt="" hidden>
+    <div>
+      <h1 id="title"></h1>
+      <p class="author" id="author"></p>
+      <p class="pages" id="pages"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+  <div class="pace" id="pace">
+    <div><span class="big" id="perDay"></span><span class="unit" id="unit"></span></div>
+    <p class="when" id="when"></p>
+    <p class="due" id="due"></p>
+  </div>
+
+  <div class="pitch">
+    <p>Page Plan works out your pace, keeps you on it, shows today&rsquo;s pages on your Lock Screen, and helps you catch up if you miss a day.</p>
+    <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=share&amp;mt=8" data-goatcounter-click="share-app-store">
+      <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
+    <p class="badge-note">Free for iPhone and iPad. No ads, no account.</p>
+  </div>
+  <p class="help">Once it&rsquo;s installed, tap the link you were sent again and Page Plan opens with this book filled in. Already have it? Long-press the link and choose Open in &ldquo;Page Plan&rdquo;.</p>
+</section>
+
+<section class="missing" id="missing" hidden>
+  <h1>This link is missing its book</h1>
+  <p>It may have been cut short when it was copied. Ask for it again, or <a href="/">see what Page Plan does</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="/">Page Plan</a>
+    <a href="/help/">Help</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:help@pageplan.co">help@pageplan.co</a>
+  </div>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club named in a shared link. App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function get(name) { return (q.get(name) || "").trim(); }
+  var KINDS = { club: "Book club", screen: "Movie/Show", school: "Class", library: "Library", custom: "Custom" };
+
+  var title = get("t").slice(0, 300);
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(get("d"));
+  var due = m && new Date(+m[1], +m[2] - 1, +m[3]);
+  if (!title || !due || due.getDate() !== +m[3]) { document.getElementById("missing").hidden = false; return; }
+
+  var author = get("a").slice(0, 300);
+  var pages = parseInt(get("p"), 10);
+  if (!(pages >= 1 && pages <= 20000)) pages = null;
+  var readOnDue = get("r") === "1";
+
+  document.title = "Reading " + title + "? · Page Plan";
+  document.getElementById("title").textContent = title;
+  document.getElementById("author").textContent = author;
+  document.getElementById("pages").textContent = pages ? pages + " pages" : "";
+  document.getElementById("tile").textContent = title.charAt(0).toUpperCase();
+
+  var chips = document.getElementById("chips");
+  q.getAll("tag").forEach(function (raw) {
+    var i = raw.indexOf(":"), kind = KINDS[raw.slice(0, i)], name = raw.slice(i + 1).trim();
+    if (i < 1 || !kind || !name) return;
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = kind + ": " + name;
+    chips.appendChild(chip);
+  });
+
+  var g = get("g");
+  if (g) {
+    var cover = document.getElementById("cover");
+    cover.onload = function () {
+      // Google answers a missing cover with a tiny "no image" picture: keep the letter tile.
+      if (cover.naturalWidth < 40) return;
+      cover.hidden = false;
+      document.getElementById("tile").hidden = true;
+    };
+    cover.src = "https://books.google.com/books/content?id=" + encodeURIComponent(g) + "&printsec=frontcover&img=1&zoom=1";
+  }
+
+  // The app's math: today counts; the last reading day is the due date, or the day before it.
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var last = new Date(due); if (!readOnDue) last.setDate(last.getDate() - 1);
+  var daysLeft = Math.max(Math.round((last - today) / 86400000) + 1, 0);
+  var dueText = due.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  var daysText = daysLeft === 1 ? "1 reading day left." : daysLeft + " reading days left.";
+
+  if (daysLeft === 0) {
+    document.getElementById("perDay").textContent = "Due " + due.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    document.getElementById("when").textContent = "That date has passed, but Page Plan can plan to a new one.";
+    document.getElementById("due").textContent = "";
+  } else if (pages) {
+    var perDay = Math.ceil(pages / daysLeft);
+    document.getElementById("perDay").textContent = perDay;
+    document.getElementById("unit").textContent = perDay === 1 ? "page a day" : "pages a day";
+    document.getElementById("when").textContent = "if you start today.";
+    document.getElementById("due").textContent = "Due " + dueText + " · " + daysText;
+  } else {
+    document.getElementById("perDay").textContent = daysLeft;
+    document.getElementById("unit").textContent = daysLeft === 1 ? "reading day" : "reading days";
+    document.getElementById("when").textContent = "Due " + dueText + ".";
+    document.getElementById("due").textContent = "Add your copy's length and Page Plan works out your pages, percent or minutes a day.";
+  }
+  document.getElementById("plan").hidden = false;
+})();
+</script>
+</body>
+</html>
