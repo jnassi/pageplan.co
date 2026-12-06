@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.jnassi.pageplan",
       "sha256_cert_fingerprints": [
         "9D:00:2F:55:B9:1A:AF:CF:DF:C5:7D:15:9C:85:8A:77:3F:9A:56:24:0D:AB:AE:B7:6C:37:FE:80:31:59:63:5C",
+        "C4:53:0D:0F:90:7A:8C:19:E6:DB:99:66:79:60:4B:7D:CB:F0:78:01:FE:6B:49:45:05:AC:C7:DA:C4:17:1F:0D",
         "E8:6F:3D:BE:66:2D:38:7A:8D:66:13:33:DE:19:90:FD:3D:97:A7:B9:B6:11:1D:33:62:DC:DA:B6:E3:DB:70:65",
         "BA:E2:AC:43:C3:D5:E0:D0:05:C6:39:24:C2:30:4B:EC:29:C1:A4:F0:10:D5:71:31:8F:82:C7:87:02:BA:1B:B6"
       ]
