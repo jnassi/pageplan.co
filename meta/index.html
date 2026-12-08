@@ -37,6 +37,15 @@
   <img class="icon" src="/assets/img/icon.png" alt="Page Plan app icon">
   <h1>Finish your book club pick on time.</h1>
   <p class="pitch">Add the book and the date you need it done. Page Plan tells you how many pages a day, and keeps you on track if you miss one.</p>
+  <!-- Android visitors (about half of the ad's clicks, Dec 7) get the Android test instead of a
+       dead end; shown by the script at the bottom. -->
+  <div class="callout android" hidden style="text-align:left;max-width:520px;margin:0 auto 24px">
+    <p><strong>On Android?</strong> Page Plan for Android is in testing, and you can get it now:</p>
+    <ol style="margin:10px 0 0">
+      <li><a href="https://groups.google.com/g/pageplan-testers" data-goatcounter-click="meta-android-group">Join the testers group</a> (with the Google account on your phone).</li>
+      <li><a href="https://play.google.com/apps/testing/com.jnassi.pageplan" data-goatcounter-click="meta-android-optin">Tap Become a tester</a>, then install Page Plan from the Play Store.</li>
+    </ol>
+  </div>
   <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=meta&amp;mt=8" data-goatcounter-click="meta-app-store">
     <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
   <p class="badge-note">Free for iPhone and iPad. No ads, no account.</p>
@@ -53,7 +62,7 @@
     <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=meta&amp;mt=8" data-goatcounter-click="meta-app-store-bottom">
       <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
   </div>
-  <p class="note" style="text-align:center">On Android? <a href="mailto:help@pageplan.co?subject=Page%20Plan%20for%20Android" data-goatcounter-click="android-interest-meta">Tell me you want it</a>.</p>
+  <p class="note" style="text-align:center">On Android? <a href="https://groups.google.com/g/pageplan-testers" data-goatcounter-click="meta-android-group-bottom">Join the Android test</a>.</p>
 </div>
 </main>
 
@@ -66,5 +75,10 @@
   </div>
   <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
 </div></footer>
+<script>
+  if (/android/i.test(navigator.userAgent)) {
+    document.querySelector('.android').hidden = false;
+  }
+</script>
 </body>
 </html>
