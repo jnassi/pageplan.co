@@ -1,8 +1,8 @@
 /* pageplan.co/clubs/submit: the book club submission form, its live preview and share link. */
 
 // The Google Apps Script web app's /exec URL (see page-plan-marketing/forms/README.md).
-// Empty until it's deployed: the form then says "Submissions open soon", and the preview and link still work.
-const SUBMIT_URL = "";
+// Empty: the form says "Submissions open soon", and the preview and link still work.
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbyTzbJD7aHCj7ev54DfFWc8_vmZuC22PjFVAOI7pp8YsSWBHrVHFl_tdFkRJ13b-t0w/exec";
 
 // Google Books key for the book search (the same website key as /s/s.js: limited to pageplan.co and
 // the Books API). Empty: keyless calls, which often hit Google's shared daily quota (429).
