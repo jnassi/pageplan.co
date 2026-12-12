@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List your book club · Page Plan</title>
+<!-- pageplan.co/clubs/submit: organizers send in their club for a Book Club listing (Page Plan 2.0).
+     Submissions go to a Google Apps Script web app (SUBMIT_URL in submit.js) that adds a row to a
+     Google Sheet for review. The script lives in page-plan-marketing/forms, not here. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="List your book club on Page Plan for free. Members see the current book and read-by date and plan their pages a day.">
+<meta name="apple-itunes-app" content="app-id=6833728486">
+<meta property="og:title" content="List your book club on Page Plan">
+<meta property="og:description" content="Free. Members see your club's book and read-by date, and Page Plan works out their pages a day.">
+<meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
+<meta property="og:url" content="https://pageplan.co/clubs/submit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  :root { --error: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --error: #f2a9a3; } }
+  .wide { max-width: 1060px; }
+  .intro { max-width: 640px; }
+  .intro h1 { margin: 40px 0 8px; font-size: 2.2rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; margin-top: 28px; }
+  @media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+  fieldset { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 18px 20px 6px; margin: 0 0 20px; min-width: 0; }
+  legend { font: 700 1.2rem var(--serif); padding: 0 6px; margin-left: -6px; }
+  .field { margin: 0 0 16px; }
+  .field > label, .label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 0.88rem; margin: 4px 0 0; }
+  input[type=text], input[type=email], input[type=url], input[type=number], input[type=date], input[type=search], textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px; }
+  textarea { min-height: 88px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .choice input:focus-visible + span {
+    outline: 2px solid var(--green-bright); outline-offset: 2px; }
+  [aria-invalid=true] { border-color: var(--error) !important; }
+  .err { color: var(--error); font-size: 0.88rem; font-weight: 600; margin: 4px 0 0; }
+  .err:empty { display: none; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice span { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; cursor: pointer;
+                 background: var(--paper); font-size: 0.95rem; min-height: 44px; line-height: 26px; }
+  .choice input:checked + span { background: var(--green); border-color: var(--green); color: var(--paper); font-weight: 600; }
+
+  .btn { font: 600 1rem var(--sans); border-radius: 99px; padding: 10px 20px; min-height: 44px; cursor: pointer;
+         border: 1px solid var(--green); background: transparent; color: var(--green); }
+  .btn.primary { background: var(--green); color: var(--paper); }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .linkbtn { font: inherit; font-size: 0.92rem; background: none; border: 0; padding: 4px 0; color: var(--green-bright);
+             text-decoration: underline; cursor: pointer; }
+
+  .results { list-style: none; padding: 0; margin: 8px 0 0; }
+  .results li { margin: 0; }
+  .result { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink);
+            background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 4px; cursor: pointer; }
+  .result:hover { background: color-mix(in srgb, var(--green) 7%, transparent); }
+  .result img, .result .noimg { width: 40px; min-width: 40px; height: 60px; border-radius: 4px; object-fit: cover;
+                                background: color-mix(in srgb, var(--green) 14%, var(--card)); }
+  .result strong { display: block; line-height: 1.3; }
+  .result small { color: var(--muted); font-size: 0.85rem; }
+  .status { color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; min-height: 1em; }
+  .picked { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+  .picked img { width: 40px; height: 60px; border-radius: 4px; object-fit: cover; }
+  .picked .who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .meetings { list-style: none; padding: 0; margin: 0 0 8px; }
+  .meeting { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 8px;
+             align-items: end; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .meeting label { font-size: 0.82rem; font-weight: 600; display: block; margin-bottom: 2px; }
+  .meeting .remove { min-height: 44px; }
+  .meeting .err { grid-column: 1 / -1; }
+  @media (max-width: 560px) {
+    .meeting { grid-template-columns: 1fr 1fr; }
+    .meeting .m-label { grid-column: 1 / -1; }
+    .meeting .remove { grid-column: 1 / -1; justify-self: start; }
+    .row2 { grid-template-columns: 1fr; gap: 0; }
+    fieldset { padding: 16px 14px 4px; }
+  }
+
+  .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .send { margin: 8px 0 0; }
+  .send .note { margin-top: 10px; }
+  .summary { border: 1px solid var(--error); border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; color: var(--error); font-weight: 600; }
+  .summary:empty { display: none; }
+  .thanks { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 18px; padding: 20px 22px; }
+  .thanks h2 { margin: 0 0 6px; font-size: 1.5rem; }
+
+  .preview { position: sticky; top: 20px; }
+  .preview h2 { font-size: 1rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .card .top-row { display: flex; gap: 14px; align-items: flex-start; }
+  .cover { width: 64px; min-width: 64px; height: 96px; border-radius: 6px; object-fit: cover;
+           background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .tile { display: flex; align-items: center; justify-content: center; font: 700 2rem var(--serif); color: var(--green); }
+  .card h3 { margin: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
+  .card .where { color: var(--muted); font-size: 0.88rem; margin: 2px 0 6px; }
+  .card .book-t { font-weight: 700; margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+  .card .book-a { margin: 0; font-size: 0.92rem; }
+  .card .desc { font-size: 0.92rem; margin: 12px 0 0; overflow-wrap: anywhere; }
+  .card .due { margin: 12px 0 0; font-weight: 700; color: var(--green); }
+  .card .due span { color: var(--muted); font-weight: 400; }
+  .card ol { margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.88rem; }
+  .card ol li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 4px 0; margin: 0; }
+  .card ol li span:last-child { color: var(--muted); white-space: nowrap; }
+  .share { margin-top: 16px; }
+  .share code { display: block; font: 0.82rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card);
+                border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; word-break: break-all; }
+  .share .actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .share .hint { margin-top: 8px; }
+  .muted { color: var(--muted); }
+  @media (max-width: 880px) { .preview { position: static; } }
+  [hidden] { display: none !important; }
+</style>
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/"><img src="/assets/img/icon.png" alt="">Page Plan</a>
+  <nav><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+
+<main class="wrap wide">
+<div class="intro">
+  <h1>List your book club</h1>
+  <p>It&rsquo;s free. Page Plan shows your club&rsquo;s current book and read-by date, so members can see how many pages a day gets them there. You also get a share link to post in your group chat. Listings are reviewed before they go up.</p>
+</div>
+
+<div class="layout">
+<div>
+<div id="summary" class="summary" role="alert" tabindex="-1"></div>
+
+<form id="form" novalidate>
+  <fieldset>
+    <legend>Your club</legend>
+    <div class="field">
+      <label for="clubName">Club name</label>
+      <input type="text" id="clubName" name="clubName" maxlength="100" required autocomplete="organization" aria-describedby="clubName-err">
+      <p class="err" id="clubName-err"></p>
+    </div>
+    <div class="field">
+      <label for="description">Short description <span class="opt">(optional)</span></label>
+      <textarea id="description" name="description" maxlength="200" rows="2" aria-describedby="description-hint description-err"></textarea>
+      <p class="hint" id="description-hint">What you read, who&rsquo;s welcome. Up to 200 characters.</p>
+      <p class="err" id="description-err"></p>
+    </div>
+    <div class="field" role="radiogroup" aria-labelledby="meet-label" aria-describedby="meet-err">
+      <span class="label" id="meet-label">How you meet</span>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="meet" value="In person"><span>In person</span></label>
+        <label class="choice"><input type="radio" name="meet" value="Online"><span>Online</span></label>
+        <label class="choice"><input type="radio" name="meet" value="Both"><span>Both</span></label>
+      </div>
+      <p class="err" id="meet-err"></p>
+    </div>
+    <div class="field" id="cityField" hidden>
+      <label for="city">City or region <span class="opt">(optional)</span></label>
+      <input type="text" id="city" name="city" maxlength="80" autocomplete="address-level2" placeholder="Denver" aria-describedby="city-err">
+      <p class="err" id="city-err"></p>
+    </div>
+    <div class="field">
+      <label for="clubLink">Club link <span class="opt">(optional)</span></label>
+      <input type="url" id="clubLink" name="clubLink" maxlength="300" inputmode="url" autocomplete="url" placeholder="https://" aria-describedby="clubLink-hint clubLink-err">
+      <p class="hint" id="clubLink-hint">Instagram, website, Goodreads, Meetup&hellip;</p>
+      <p class="err" id="clubLink-err"></p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>You</legend>
+    <div class="row2">
+      <div class="field">
+        <label for="organizerName">Organizer name</label>
+        <input type="text" id="organizerName" name="organizerName" maxlength="80" required autocomplete="name" aria-describedby="organizerName-err">
+        <p class="err" id="organizerName-err"></p>
+      </div>
+      <div class="field">
+        <label for="organizerEmail">Organizer email</label>
+        <input type="email" id="organizerEmail" name="organizerEmail" maxlength="254" required autocomplete="email" aria-describedby="organizerEmail-hint organizerEmail-err">
+        <p class="err" id="organizerEmail-err"></p>
+      </div>
+    </div>
+    <p class="hint" id="organizerEmail-hint" style="margin:-8px 0 16px">Only Page Plan sees this, to confirm your listing. It&rsquo;s never shown.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>What you&rsquo;re reading</legend>
+    <div class="field" id="searchMode">
+      <label for="bookSearch">Current book</label>
+      <input type="search" id="bookSearch" autocomplete="off" placeholder="Title, author or ISBN" aria-describedby="bookSearch-status book-err" aria-controls="results">
+      <p class="status" id="bookSearch-status" aria-live="polite"></p>
+      <ul class="results" id="results" aria-label="Matching books"></ul>
+      <button type="button" class="linkbtn" id="toManual">Can&rsquo;t find it? Type it in</button>
+    </div>
+    <div class="field" id="pickedField" hidden>
+      <span class="label">Current book</span>
+      <div class="picked">
+        <img id="pickedCover" alt="" hidden>
+        <div class="who"><strong id="pickedTitle"></strong><br><span class="muted" id="pickedMeta"></span></div>
+        <button type="button" class="linkbtn" id="changeBook">Change</button>
+      </div>
+    </div>
+    <div id="manualMode" hidden>
+      <div class="field">
+        <label for="bookTitle">Book title</label>
+        <input type="text" id="bookTitle" maxlength="300" aria-describedby="book-err">
+      </div>
+      <div class="field">
+        <label for="bookAuthor">Author <span class="opt">(optional)</span></label>
+        <input type="text" id="bookAuthor" maxlength="300">
+      </div>
+      <button type="button" class="linkbtn" id="toSearch">Search for it instead</button>
+    </div>
+    <p class="err" id="book-err"></p>
+    <div class="row2">
+      <div class="field">
+        <label for="pages">Pages <span class="opt">(your edition)</span></label>
+        <input type="number" id="pages" inputmode="numeric" min="1" max="20000" step="1" aria-describedby="pages-hint pages-err">
+        <p class="hint" id="pages-hint">Page counts vary by edition. Fix it if yours differs.</p>
+        <p class="err" id="pages-err"></p>
+      </div>
+      <div class="field">
+        <label for="readBy">Finish by (your meeting date)</label>
+        <input type="date" id="readBy" name="readBy" required aria-describedby="readBy-err">
+        <p class="err" id="readBy-err"></p>
+      </div>
+    </div>
+    <input type="hidden" id="googleBooksId">
+  </fieldset>
+
+  <fieldset>
+    <legend>Reading it in parts? <span class="opt" style="font:400 0.95rem var(--sans)">(optional)</span></legend>
+    <p class="hint" style="margin-top:0">Add each meeting: what to read and the page to stop on.</p>
+    <ol class="meetings" id="meetings" aria-label="Meetings"></ol>
+    <p class="status" id="meetings-status" aria-live="polite"></p>
+    <p style="margin:4px 0 16px"><button type="button" class="btn" id="addMeeting">Add a meeting</button></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Anything else?</legend>
+    <div class="field">
+      <label for="notes">Notes <span class="opt">(optional)</span></label>
+      <textarea id="notes" name="notes" maxlength="500" rows="3" aria-describedby="notes-hint notes-err"></textarea>
+      <p class="hint" id="notes-hint">For Page Plan only. Up to 500 characters.</p>
+      <p class="err" id="notes-err"></p>
+    </div>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="send">
+    <button type="submit" class="btn primary" id="submit">Submit for review</button>
+    <p class="note" id="sendNote" aria-live="polite"></p>
+  </div>
+</form>
+
+<section class="thanks" id="thanks" hidden tabindex="-1" aria-labelledby="thanks-h">
+  <h2 id="thanks-h">Thanks!</h2>
+  <p>We&rsquo;ll review it and email you when it&rsquo;s listed, usually within a few days.</p>
+  <p class="note" style="margin-bottom:0">Your share link works now: post it in your group chat.</p>
+</section>
+</div>
+
+<aside class="preview" aria-labelledby="preview-h">
+  <h2 id="preview-h">Preview</h2>
+  <div class="card">
+    <div class="top-row">
+      <div class="cover tile" id="pvTile" aria-hidden="true">?</div>
+      <img class="cover" id="pvCover" alt="" hidden>
+      <div style="min-width:0">
+        <h3 id="pvClub">Your club</h3>
+        <p class="where" id="pvWhere"></p>
+        <p class="book-t" id="pvTitle">Your book</p>
+        <p class="book-a" id="pvAuthor"></p>
+      </div>
+    </div>
+    <p class="desc" id="pvDesc" hidden></p>
+    <p class="due" id="pvDue"></p>
+    <ol id="pvMeetings" aria-label="Meetings" hidden></ol>
+  </div>
+
+  <div class="share">
+    <h2 style="margin-top:20px">Share link</h2>
+    <code id="shareLink" class="muted">Pick a book and a date to see your link.</code>
+    <div class="actions">
+      <button type="button" class="btn" id="copy" disabled data-goatcounter-click="club-link-copy">Copy</button>
+      <span class="status" id="copyStatus" aria-live="polite" style="margin:0"></span>
+    </div>
+    <p class="hint" id="shareNote">Post this in your group chat: members with Page Plan get the book and date filled in.</p>
+    <p class="hint" id="rdNote" hidden>Add the book&rsquo;s page count to include your meetings in the link.</p>
+  </div>
+</aside>
+</div>
+</main>
+
+<footer><div class="wrap wide">
+  <div class="links">
+    <a href="https://www.instagram.com/pageplanapp" data-goatcounter-click="instagram">Instagram</a>
+    <a href="https://www.facebook.com/pageplanapp" data-goatcounter-click="facebook">Facebook</a>
+    <a href="https://www.threads.com/@pageplanapp" data-goatcounter-click="threads">Threads</a>
+    <a href="https://bsky.app/profile/pageplan.co" data-goatcounter-click="bluesky">Bluesky</a>
+    <a rel="me" href="https://mastodon.social/@pageplanapp" data-goatcounter-click="mastodon">Mastodon</a>
+    <a href="mailto:help@pageplan.co">help@pageplan.co</a>
+    <a href="/help/">Help</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+</div></footer>
+
+<script src="/clubs/submit/share-link.js"></script>
+<script src="/clubs/submit/submit.js"></script>
+</body>
+</html>
