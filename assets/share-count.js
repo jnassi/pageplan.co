@@ -1,4 +1,5 @@
-/* Visit counting for the share page (/s): the page is counted, the plan never is.
+/* Visit counting for the share page (/s) and the not-found page: the page is counted, the
+   address someone arrived with never is.
 
    Left alone, GoatCounter's count.js sends more than the path: the query string (q), the page
    title (t) and the referring address (r). The plan rides in the link's #fragment, which
@@ -13,9 +14,9 @@
 (function () {
   "use strict";
 
-  var TITLE = "A reading plan for you";
   var me = document.currentScript;
   var PATH = (me && me.getAttribute("data-path")) || "/s/";
+  var TITLE = (me && me.getAttribute("data-title")) || "A reading plan for you";
 
   // Before count.js runs: no_onload stops it from counting on its own.
   window.goatcounter = { no_onload: true, path: PATH, title: TITLE };
