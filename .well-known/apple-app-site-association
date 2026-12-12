@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H3R3QF83U7.com.jnassi.pageplan"],
+        "components": [
+          { "/": "/s/*", "comment": "Share links: pageplan.co/s#CODE (Page Plan 2.0)" },
+          { "/": "/s" }
+        ]
+      }
+    ]
+  }
+}
