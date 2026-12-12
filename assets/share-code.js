@@ -213,7 +213,9 @@
       var stop = u16(), date = day(), label = cleanText(str(MAX_NAME));
       if (stop < 1 || stop > plan.pages) return null;
       if (date > plan.date) return null;  // after the due date ("YYYY-MM-DD" sorts as the days do)
-      plan.assignments.push({ stop: stop, date: date, label: label });
+      // The same stop on the same day twice: the first one counts, as in the apps.
+      var repeat = plan.assignments.some(function (x) { return x.stop === stop && x.date === date; });
+      if (!repeat) plan.assignments.push({ stop: stop, date: date, label: label });
     }
     return pos === bytes.length ? plan : null;
   }
