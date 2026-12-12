@@ -36,7 +36,11 @@ const BOOKS_KEY = "";
   }
 
   $("pages").textContent = plan.pages ? plan.pages + " pages" : "";
+  var seenTags = new Set();
   plan.tags.forEach(function (t) {
+    var id = t.kind + ":" + t.name.toLowerCase();  // the apps' idea of the same tag (BookTag.id): shown once
+    if (seenTags.has(id)) return;
+    seenTags.add(id);
     var chip = document.createElement("span");
     chip.className = "chip";
     chip.textContent = KINDS[t.kind] + ": " + t.name;

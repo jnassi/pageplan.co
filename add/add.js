@@ -2,7 +2,7 @@
    (?t=Title&a=Author&p=400&d=2026-12-31&tag=club:TGBC&g=GoogleId&rd=STOP~DAY~LABEL). New shares
    use pageplan.co/s#CODE; these still open. Read by the same rules as the apps (SharedPlan.swift,
    SharedPlan.kt): text is cleaned (/assets/share-code.js cleanText), only club, screen and class
-   tags count (10 at most), and a reading dated after the read-by date is dropped.
+   tags count (repeats dropped, 10 at most), and a reading dated after the read-by date is dropped.
    A file of its own, not inline, so the page's Content-Security-Policy can refuse inline script. */
 (function () {
   "use strict";
@@ -38,11 +38,14 @@
   $("pages").textContent = pages ? pages + " pages" : "";
   $("tile").textContent = (Array.from(title)[0] || "").toUpperCase();
 
-  var chips = $("chips");
+  var chips = $("chips"), seenTags = new Set();
   q.getAll("tag").forEach(function (raw) {
     if (chips.children.length >= MAX_TAGS) return;
     var i = raw.indexOf(":"), kind = raw.slice(0, i), name = Code.cleanText(raw.slice(i + 1)).slice(0, 100);
     if (i < 1 || !own(KINDS, kind) || !name) return;  // own: "constructor:x" is not a kind
+    var id = kind + ":" + name.toLowerCase();         // the apps' idea of the same tag (BookTag.id)
+    if (seenTags.has(id)) return;
+    seenTags.add(id);
     var chip = document.createElement("span");
     chip.className = "chip";
     chip.textContent = KINDS[kind] + ": " + name;
