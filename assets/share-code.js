@@ -142,6 +142,10 @@
     var stops = !pages ? [] : (plan.assignments || []).filter(function (a) {
       var stop = validPages(a && a.stop), day = dayNumber(a && a.date);
       return stop && stop <= pages && day != null && day <= due;
+    }).filter(function (a, i, all) {
+      // The same stop on the same day twice: the first one counts, as in the apps.
+      for (var k = 0; k < i; k++) if (Number(all[k].stop) === Number(a.stop) && all[k].date === a.date) return false;
+      return true;
     }).slice(0, MAX_ASSIGNMENTS);
     u8(stops.length);
     stops.forEach(function (a) { u16(Number(a.stop)); u16(dayNumber(a.date)); str(cleanText(a.label), MAX_NAME); });
