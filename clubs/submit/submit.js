@@ -9,7 +9,7 @@ const SUBMIT_URL = "";
 
   var loadedAt = Date.now();
   var MAX_MEETINGS = 20;
-  var buildShareLink = window.PagePlanShareLink.buildCompactLink;
+  var buildCompactLink = window.PagePlanShareLink.buildCompactLink;
   var Rules = window.PagePlanFormRules;      // the link, email and reply rules shared with the script
   var coverUrl = window.PagePlanShareCode.coverUrl;  // covers only from Google Books or Open Library
 
@@ -416,8 +416,8 @@ const SUBMIT_URL = "";
     });
     list.hidden = !meetings.length;
 
-    currentLink = buildShareLink({ title: title, author: author, pages: pages, date: readBy, club: club,
-                                   googleBooksId: book.mode === "picked" ? book.id : "", readings: meetings });
+    currentLink = buildCompactLink({ title: title, author: author, pages: pages, date: readBy, club: club,
+                                     googleBooksId: book.mode === "picked" ? book.id : "", readings: meetings });
     var code = $("shareLink");
     code.textContent = currentLink || "Pick a book and a date to see your link.";
     code.classList.toggle("muted", !currentLink);

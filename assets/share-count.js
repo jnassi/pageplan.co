@@ -1,13 +1,14 @@
-/* Visit counting for the share pages (/add and /s): the page is counted, the plan never is.
+/* Visit counting for the share page (/s): the page is counted, the plan never is.
 
    Left alone, GoatCounter's count.js sends more than the path: the query string (q), the page
-   title (t) and the referring address (r). On /add the query string IS the shared book, date
-   and club. So this file loads count.js itself, with its own counting switched off, and then:
+   title (t) and the referring address (r). The plan rides in the link's #fragment, which
+   count.js never sends; this file makes sure nothing else about a visit says more than "the
+   share page was viewed". It loads count.js itself, with its own counting switched off, and then:
      - the path and title are fixed (data-path on this script's tag, and TITLE below);
      - q is always blank, and r loses everything from its "?" or "#" on;
      - if count.js ever stops looking the way this expects, nothing is counted at all.
    Clicks on the page's buttons (data-goatcounter-click) are still counted, by name only.
-   The pages also carry <meta name="referrer" content="origin">, so the next page a visitor
+   The page also carries <meta name="referrer" content="origin">, so the next page a visitor
    opens is told "pageplan.co", not the link. */
 (function () {
   "use strict";
