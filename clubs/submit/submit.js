@@ -9,7 +9,7 @@ const SUBMIT_URL = "";
 
   var loadedAt = Date.now();
   var MAX_MEETINGS = 20;
-  var buildShareLink = window.PagePlanShareLink.buildShareLink;
+  var buildShareLink = window.PagePlanShareLink.buildCompactLink;
 
   function $(id) { return document.getElementById(id); }
   function val(id) { return $(id).value.trim(); }

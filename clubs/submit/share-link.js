@@ -1,4 +1,8 @@
-/* The pageplan.co/add share link, built the way the app builds it (SharedPlan.url in
+/* Share links for the club form. buildCompactLink is the one the form shows: pageplan.co/s#CODE,
+   the compact form the apps share (see /assets/share-code.js, which must load first in the page).
+   buildShareLink is the older pageplan.co/add link, kept for tests and reference: the apps still open it.
+
+   The pageplan.co/add share link, built the way the app builds it (SharedPlan.url in
    page-plan-ios): t, a, p, d, tag=club:<name>, g, then one rd=STOP~YYYY-MM-DD~LABEL per
    reading assignment. Values are percent-encoded, spaces as %20 and "+" as %2B (forms read
    "+" as a space). Empty optional values are left out; rd only rides along with p. */
@@ -49,7 +53,23 @@
     return "https://pageplan.co/add/?" + parts.join("&");
   }
 
-  var api = { buildShareLink: buildShareLink, encodeValue: enc };
+  var shareCode = typeof module !== "undefined" && module.exports
+    ? require("../../assets/share-code.js") : root.PagePlanShareCode;
+
+  /** Same plan fields as buildShareLink; returns https://pageplan.co/s#CODE, or "" without a title
+      or date. A Google id stands in for the title and author (the app looks the book up). */
+  function buildCompactLink(plan) {
+    plan = plan || {};
+    if (!clean(plan.title) || !validDay(plan.date)) return "";
+    var club = clean(plan.club);
+    var code = shareCode.encode({
+      googleBooksId: plan.googleBooksId, title: plan.title, author: plan.author, pages: plan.pages, date: clean(plan.date),
+      tags: club ? [{ kind: "club", name: club }] : [], assignments: plan.readings || []
+    });
+    return code ? shareCode.BASE + code : "";
+  }
+
+  var api = { buildShareLink: buildShareLink, buildCompactLink: buildCompactLink, encodeValue: enc };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PagePlanShareLink = api;
 })(this);
