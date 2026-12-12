@@ -11,6 +11,8 @@
      uint8 assignmentCount (0 without pages), then (uint16 stop, uint16 due, str label)
 
    With a Google id the title and author are left out: the receiver looks the volume up.
+   (encode's keepTitle writes both, for the listing pages' links: they still name the book when
+   a lookup fails. Every decoder reads the id and the title on their own flags.)
 
    What a decoder refuses (the same rules as the apps, security sweep 2): a code over 16,384
    characters, flag bits 4-7, a title over 200 bytes or an author, tag name or label over 100,
@@ -109,7 +111,8 @@
   }
 
   /** plan: {googleBooksId, title, author, pages, date (YYYY-MM-DD), readOnDueDate,
-      tags: [{kind: "club"|"screen"|"school", name}], assignments: [{stop, date, label}]}.
+      tags: [{kind: "club"|"screen"|"school", name}], assignments: [{stop, date, label}],
+      keepTitle (true: the title and author go in the link even with a Google id)}.
       Returns the CODE, or "" when the plan has no due date or no book (neither id nor title). */
   function encode(plan) {
     plan = plan || {};
@@ -118,7 +121,7 @@
     var g = clean(plan.googleBooksId);
     if (!GOOGLE_ID.test(g)) g = "";  // Open Library "ol:" keys and junk are not Google ids
     var title = cleanText(plan.title);
-    var withTitle = !g;
+    var withTitle = !g || (plan.keepTitle === true && !!title);
     if (withTitle && !title) return "";
     var pages = validPages(plan.pages);
 
