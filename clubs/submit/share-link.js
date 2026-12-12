@@ -5,7 +5,9 @@
    The pageplan.co/add share link, built the way the app builds it (SharedPlan.url in
    page-plan-ios): t, a, p, d, tag=club:<name>, g, then one rd=STOP~YYYY-MM-DD~LABEL per
    reading assignment. Values are percent-encoded, spaces as %20 and "+" as %2B (forms read
-   "+" as a space). Empty optional values are left out; rd only rides along with p. */
+   "+" as a space). Empty optional values are left out; rd only rides along with p, and never
+   dated after d (readers drop those). Text goes through share-code.js cleanText first, as in
+   the compact encoder: no control, zero-width-space or bidi characters in a link. */
 (function (root) {
   "use strict";
 
@@ -14,8 +16,11 @@
     return encodeURIComponent(String(value)).replace(/%3A/gi, ":");
   }
 
+  var shareCode = typeof module !== "undefined" && module.exports
+    ? require("../../assets/share-code.js") : root.PagePlanShareCode;
+
   function clean(value) {
-    return value == null ? "" : String(value).trim();
+    return shareCode.cleanText(value);
   }
 
   function validDay(value) {
@@ -46,15 +51,12 @@
     if (pages) {
       (plan.readings || []).forEach(function (r) {
         var stop = validPages(r && r.stop), day = clean(r && r.date), label = clean(r && r.label);
-        if (!stop || stop > pages || !validDay(day)) return;
+        if (!stop || stop > pages || !validDay(day) || day > date) return;
         parts.push("rd=" + enc(stop + "~" + day + (label ? "~" + label : "")));
       });
     }
     return "https://pageplan.co/add/?" + parts.join("&");
   }
-
-  var shareCode = typeof module !== "undefined" && module.exports
-    ? require("../../assets/share-code.js") : root.PagePlanShareCode;
 
   /** Same plan fields as buildShareLink; returns https://pageplan.co/s#CODE, or "" without a title
       or date. A Google id stands in for the title and author (the app looks the book up). */

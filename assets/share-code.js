@@ -10,7 +10,12 @@
      uint8 tagCount, then (uint8 kind 1 club / 2 screen / 3 school, str name)
      uint8 assignmentCount (0 without pages), then (uint16 stop, uint16 due, str label)
 
-   With a Google id the title and author are left out: the receiver looks the volume up. */
+   With a Google id the title and author are left out: the receiver looks the volume up.
+
+   What a decoder refuses (the same rules as the apps, security sweep 2): a code over 16,384
+   characters, flag bits 4-7, a title over 200 bytes or an author, tag name or label over 100,
+   text that isn't strict UTF-8, a title or tag name with nothing left after cleanText, a plan
+   with neither a Google id nor a title, and an assignment dated after the plan's due date. */
 (function (root) {
   "use strict";
 
@@ -18,7 +23,10 @@
   var F_GOOGLE = 1, F_PAGES = 2, F_READ_ON_DUE = 4, F_TITLE = 8;
   var KIND_CODES = { club: 1, screen: 2, school: 3 };
   var KIND_NAMES = { 1: "club", 2: "screen", 3: "school" };
+  var KNOWN_FLAGS = F_GOOGLE | F_PAGES | F_READ_ON_DUE | F_TITLE;
   var MAX_TAGS = 10, MAX_ASSIGNMENTS = 60, MAX_PAGES = 20000;
+  var MAX_CODE = 16384;                 // characters; the largest plan an encoder can write is about 10,200
+  var MAX_TITLE = 200, MAX_NAME = 100;  // UTF-8 bytes: titles; authors, tag names and labels
   var GOOGLE_ID = /^[A-Za-z0-9_-]{1,64}$/;
   var EPOCH = Date.UTC(2000, 0, 1);
 
@@ -70,6 +78,31 @@
 
   function clean(v) { return v == null ? "" : String(v).trim(); }
 
+  function own(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+
+  // Characters that never belong in a title, author, tag name or label from a link: C0 and C1
+  // controls, the BOM, the zero-width space, and the bidi controls (which can make text read
+  // backwards: "A\u202EB"). The zero-width joiner (U+200D) and variation selectors stay, so emoji survive.
+  var UNSAFE = /[\u0000-\u001F\u007F-\u009F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+
+  /** Link text made safe to show: UNSAFE characters removed, then trimmed. May come back "". */
+  function cleanText(v) { return v == null ? "" : String(v).replace(UNSAFE, "").trim(); }
+
+  /** A Google Books volume id ("dM2SEAAAQBAJ"), not an Open Library key or junk. */
+  function isGoogleId(v) { return typeof v === "string" && GOOGLE_ID.test(v); }
+
+  // ---- Covers: only from the places the apps load them from. ----
+  var COVER_HOSTS = { "books.google.com": true, "books.googleusercontent.com": true, "covers.openlibrary.org": true };
+
+  /** The cover address if it's an https one on Google Books or Open Library (Google hands out
+      http:// thumbnails; those are upgraded), or "" for anything else: no cover. */
+  function coverUrl(v) {
+    var u;
+    try { u = new URL(clean(v).replace(/^http:\/\//i, "https://")); } catch (e) { return ""; }
+    if (u.protocol !== "https:" || u.username || u.password || u.port || !own(COVER_HOSTS, u.hostname)) return "";
+    return u.href;
+  }
+
   function validPages(v) {
     var n = Number(v);
     return Number.isInteger(n) && n >= 1 && n <= MAX_PAGES ? n : null;
@@ -84,7 +117,7 @@
     if (due == null) return "";
     var g = clean(plan.googleBooksId);
     if (!GOOGLE_ID.test(g)) g = "";  // Open Library "ol:" keys and junk are not Google ids
-    var title = clean(plan.title);
+    var title = cleanText(plan.title);
     var withTitle = !g;
     if (withTitle && !title) return "";
     var pages = validPages(plan.pages);
@@ -97,50 +130,65 @@
     u8(TYPE_PLAN);
     u8((g ? F_GOOGLE : 0) | (pages ? F_PAGES : 0) | (plan.readOnDueDate ? F_READ_ON_DUE : 0) | (withTitle ? F_TITLE : 0));
     if (g) str(g, 64);
-    if (withTitle) { str(title, 200); str(clean(plan.author), 100); }
+    if (withTitle) { str(title, MAX_TITLE); str(cleanText(plan.author), MAX_NAME); }
     if (pages) u16(pages);
     u16(due);
 
-    var tags = (plan.tags || []).filter(function (t) { return t && KIND_CODES[t.kind] && clean(t.name); }).slice(0, MAX_TAGS);
+    var tags = (plan.tags || []).filter(function (t) { return t && own(KIND_CODES, t.kind) && cleanText(t.name); }).slice(0, MAX_TAGS);
     u8(tags.length);
-    tags.forEach(function (t) { u8(KIND_CODES[t.kind]); str(clean(t.name), 100); });
+    tags.forEach(function (t) { u8(KIND_CODES[t.kind]); str(cleanText(t.name), MAX_NAME); });
 
+    // Stops past the last page or dated after the due date are left out: a decoder would refuse the link.
     var stops = !pages ? [] : (plan.assignments || []).filter(function (a) {
-      var stop = validPages(a && a.stop);
-      return stop && stop <= pages && dayNumber(a.date) != null;
+      var stop = validPages(a && a.stop), day = dayNumber(a && a.date);
+      return stop && stop <= pages && day != null && day <= due;
     }).slice(0, MAX_ASSIGNMENTS);
     u8(stops.length);
-    stops.forEach(function (a) { u16(Number(a.stop)); u16(dayNumber(a.date)); str(clean(a.label), 100); });
+    stops.forEach(function (a) { u16(Number(a.stop)); u16(dayNumber(a.date)); str(cleanText(a.label), MAX_NAME); });
 
     return toBase64url(out);
   }
 
   /** The plan in a CODE, or null for anything that isn't a valid v1 plan. Never throws. */
   function decode(code) {
-    try { return decodeBytes(fromBase64url(clean(code))); } catch (e) { return null; }
+    try { return decodeBytes(codeBytes(code)); } catch (e) { return null; }
+  }
+
+  function codeBytes(code) {
+    code = clean(code);
+    return code.length > MAX_CODE ? null : fromBase64url(code);
   }
 
   function decodeBytes(bytes) {
     if (!bytes) return null;
     var pos = 0;
-    var text = new TextDecoder("utf-8", { fatal: true });
+    // Strict UTF-8, and a leading BOM is kept (cleanText removes it in the open) rather than dropped quietly.
+    var text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
     function need(n) { if (pos + n > bytes.length) throw new Error("short"); }
     function u8() { need(1); return bytes[pos++]; }
     function u16() { need(2); var n = (bytes[pos] << 8) | bytes[pos + 1]; pos += 2; return n; }
-    function str() { var n = u8(); need(n); var s = text.decode(bytes.subarray(pos, pos + n)); pos += n; return s; }
+    function str(max) {
+      var n = u8();
+      if (n > max) throw new Error("long");
+      need(n);
+      var s = text.decode(bytes.subarray(pos, pos + n));
+      pos += n;
+      return s;
+    }
     function day() { var s = dayString(u16()); if (!s) throw new Error("date"); return s; }
 
     if (u8() !== TYPE_PLAN) return null;
     var flags = u8();
+    if (flags & ~KNOWN_FLAGS) return null;  // bits 4-7 mean something this decoder doesn't know
     var plan = { googleBooksId: "", title: "", author: "", pages: null, date: "",
                  readOnDueDate: !!(flags & F_READ_ON_DUE), tags: [], assignments: [] };
     if (flags & F_GOOGLE) {
-      plan.googleBooksId = str();
+      plan.googleBooksId = str(64);
       if (!GOOGLE_ID.test(plan.googleBooksId)) return null;
     }
     if (flags & F_TITLE) {
-      plan.title = str().trim();
-      plan.author = str().trim();
+      plan.title = cleanText(str(MAX_TITLE));
+      plan.author = cleanText(str(MAX_NAME));
       if (!plan.title) return null;
     }
     if (!plan.googleBooksId && !plan.title) return null;  // no book to show
@@ -153,16 +201,18 @@
     var tagCount = u8();
     if (tagCount > MAX_TAGS) return null;
     for (var i = 0; i < tagCount; i++) {
-      var kind = KIND_NAMES[u8()], name = str().trim();
-      if (!kind || !name) return null;
+      var kindCode = u8(), name = cleanText(str(MAX_NAME));
+      if (!own(KIND_NAMES, kindCode) || !name) return null;
+      var kind = KIND_NAMES[kindCode];
       plan.tags.push({ kind: kind, name: name });
     }
 
     var count = u8();
     if (count > MAX_ASSIGNMENTS || (count && !plan.pages)) return null;
     for (var j = 0; j < count; j++) {
-      var stop = u16(), date = day(), label = str().trim();
+      var stop = u16(), date = day(), label = cleanText(str(MAX_NAME));
       if (stop < 1 || stop > plan.pages) return null;
+      if (date > plan.date) return null;  // after the due date ("YYYY-MM-DD" sorts as the days do)
       plan.assignments.push({ stop: stop, date: date, label: label });
     }
     return pos === bytes.length ? plan : null;
@@ -172,7 +222,7 @@
       an invite), "bad" for anything else that won't decode, "" when it decodes. */
   function problem(code) {
     if (decode(code)) return "";
-    var bytes = fromBase64url(clean(code));
+    var bytes = codeBytes(code);
     return bytes && bytes.length && bytes[0] !== TYPE_PLAN ? "newer" : "bad";
   }
 
@@ -202,7 +252,8 @@
   }
 
   var api = { encode: encode, decode: decode, problem: problem, fullTitle: fullTitle,
-              dayNumber: dayNumber, dayString: dayString, BASE: "https://pageplan.co/s#" };
+              cleanText: cleanText, coverUrl: coverUrl, isGoogleId: isGoogleId,
+              dayNumber: dayNumber, dayString: dayString, MAX_CODE: MAX_CODE, BASE: "https://pageplan.co/s#" };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PagePlanShareCode = api;
 })(this);

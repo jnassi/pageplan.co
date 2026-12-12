@@ -1,0 +1,59 @@
+/* Visit counting for the share pages (/add and /s): the page is counted, the plan never is.
+
+   Left alone, GoatCounter's count.js sends more than the path: the query string (q), the page
+   title (t) and the referring address (r). On /add the query string IS the shared book, date
+   and club. So this file loads count.js itself, with its own counting switched off, and then:
+     - the path and title are fixed (data-path on this script's tag, and TITLE below);
+     - q is always blank, and r loses everything from its "?" or "#" on;
+     - if count.js ever stops looking the way this expects, nothing is counted at all.
+   Clicks on the page's buttons (data-goatcounter-click) are still counted, by name only.
+   The pages also carry <meta name="referrer" content="origin">, so the next page a visitor
+   opens is told "pageplan.co", not the link. */
+(function () {
+  "use strict";
+
+  var TITLE = "A reading plan for you";
+  var me = document.currentScript;
+  var PATH = (me && me.getAttribute("data-path")) || "/s/";
+
+  // Before count.js runs: no_onload stops it from counting on its own.
+  window.goatcounter = { no_onload: true, path: PATH, title: TITLE };
+
+  function whenParsed(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  function start() {
+    var gc = window.goatcounter;
+    if (!gc || typeof gc.get_data !== "function" || typeof gc.count !== "function") return;
+    var getData = gc.get_data;
+    gc.get_data = function (vars) {
+      var data = getData.call(gc, vars);
+      data.q = "";
+      data.r = String(data.r || "").split(/[?#]/)[0];
+      if (!data.e) { data.p = PATH; data.t = TITLE; }  // a page view (events keep their button's name)
+      return data;
+    };
+
+    function count() { gc.count(); }
+    // As count.js does on its own: wait until the page is actually being looked at.
+    if (!("visibilityState" in document) || document.visibilityState === "visible") {
+      count();
+    } else {
+      document.addEventListener("visibilitychange", function seen() {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", seen);
+        count();
+      });
+    }
+    if (typeof gc.bind_events === "function") gc.bind_events();
+  }
+
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.setAttribute("data-goatcounter", "https://pageplan.goatcounter.com/count");
+  script.addEventListener("load", function () { whenParsed(start); });
+  document.head.appendChild(script);
+})();
