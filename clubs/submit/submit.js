@@ -4,6 +4,10 @@
 // Empty until it's deployed: the form then says "Submissions open soon", and the preview and link still work.
 const SUBMIT_URL = "";
 
+// Google Books key for the book search (the same website key as /s/s.js: limited to pageplan.co and
+// the Books API). Empty: keyless calls, which often hit Google's shared daily quota (429).
+const BOOKS_KEY = "AIzaSyCzZ0sBr0UTnNqXJayphHMUg3HFHJc8kv4";
+
 (function () {
   "use strict";
 
@@ -120,7 +124,8 @@ const SUBMIT_URL = "";
   function search(q) {
     var compact = q.replace(/[\s-]/g, "");
     var isbn = /^(\d{9}[\dXx]|\d{13})$/.test(compact) ? compact : "";
-    var google = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(isbn ? "isbn:" + isbn : q) + "&maxResults=8&printType=books";
+    var google = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(isbn ? "isbn:" + isbn : q) + "&maxResults=8&printType=books" +
+      (BOOKS_KEY ? "&key=" + encodeURIComponent(BOOKS_KEY) : "");
     var openLibrary = "https://openlibrary.org/search.json?q=" + encodeURIComponent(isbn ? "isbn:" + isbn : q) +
       "&limit=8&fields=key,title,subtitle,author_name,number_of_pages_median,first_publish_year,cover_i";
     if (searchAbort) searchAbort.abort();

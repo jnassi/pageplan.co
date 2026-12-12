@@ -2,8 +2,10 @@
    book up on Google Books when the link carries only its id, and works out the pace, all in the
    browser. A file of its own, not inline, so the page's Content-Security-Policy can refuse inline script. */
 
-// Google Books key for the lookup. Empty: keyless calls (one Google-wide daily quota that can run out).
-const BOOKS_KEY = "";
+// Google Books key for the lookup. Public by design: it is limited to pageplan.co and the Books API,
+// and lives in its own Google Cloud project ("Page Plan Web") so its quota is separate from the apps'.
+// Empty: keyless calls (one Google-wide daily quota that can run out).
+const BOOKS_KEY = "AIzaSyCzZ0sBr0UTnNqXJayphHMUg3HFHJc8kv4";
 
 (function () {
   "use strict";
