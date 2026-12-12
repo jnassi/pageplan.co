@@ -1,0 +1,736 @@
+{
+  "version": 1,
+  "updated": "2026-12-12",
+  "clubs": [
+    {
+      "id": "reeses-book-club",
+      "name": "Reese's Book Club",
+      "about": "Reese Witherspoon picks one book a month, most often a novel with a woman at the center of the story.",
+      "url": "https://reesesbookclub.com/",
+      "meets": "online",
+      "place": "",
+      "tag": "Reese's Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "In Every Future, It's Us",
+          "author": "Katie Naymon",
+          "googleId": "5DnKEQAAQBAJ",
+          "pages": 400,
+          "readBy": "2026-12-31",
+          "source": "https://reesesbookclub.com/book/in-every-future-its-us/"
+        }
+      ]
+    },
+    {
+      "id": "oprahs-book-club",
+      "name": "Oprah's Book Club",
+      "about": "Oprah Winfrey's book club, running since 1996. A new pick comes every month or two.",
+      "url": "https://www.oprahdaily.com/oprah-book-club/",
+      "meets": "online",
+      "place": "",
+      "tag": "Oprah's Book Club",
+      "picks": [
+        {
+          "month": "2026-11",
+          "title": "Solace in Winter",
+          "author": "Mary Lawson",
+          "googleId": "tgDTEQAAQBAJ",
+          "pages": 320,
+          "readBy": "2026-12-22",
+          "source": "https://www.oprahdaily.com/entertainment/books/a74324987/oprah-book-club-solace-winter/"
+        }
+      ]
+    },
+    {
+      "id": "read-with-jenna",
+      "name": "Read with Jenna",
+      "about": "Jenna Bush Hager's monthly pick for the TODAY show's book club.",
+      "url": "https://www.today.com/read-with-jenna",
+      "meets": "online",
+      "place": "",
+      "tag": "Read with Jenna",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Theo of Golden",
+          "author": "Allen Levi",
+          "googleId": "1S2PEQAAQBAJ",
+          "pages": 400,
+          "readBy": "2026-12-31",
+          "source": "https://www.today.com/popculture/books/read-with-jenna-book-club-pick-december-2026-rcna611292"
+        }
+      ]
+    },
+    {
+      "id": "gma-book-club",
+      "name": "GMA Book Club",
+      "about": "The monthly pick from ABC's Good Morning America.",
+      "url": "https://www.goodmorningamerica.com/topics/BookClub",
+      "meets": "online",
+      "place": "",
+      "tag": "GMA Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Confessions of a Shopaholic",
+          "author": "Sophie Kinsella",
+          "googleId": "WcTYEQAAQBAJ",
+          "pages": 336,
+          "readBy": "2026-12-31",
+          "source": "https://www.goodmorningamerica.com/video/138410068"
+        }
+      ]
+    },
+    {
+      "id": "service95-book-club",
+      "name": "Service95 Book Club",
+      "about": "Dua Lipa's monthly read, from her Service95 website and newsletter.",
+      "url": "https://www.service95.com/book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "Service95 Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Bread of Angels",
+          "author": "Patti Smith",
+          "googleId": "z33tEQAAQBAJ",
+          "pages": 288,
+          "readBy": "2026-12-31",
+          "source": "https://www.service95.com/books/bread-of-angels-patti-smith"
+        }
+      ]
+    },
+    {
+      "id": "happy-place-book-club",
+      "name": "Happy Place Book Club",
+      "about": "Fearne Cotton's monthly read from the UK, with an author conversation on the Happy Place podcast.",
+      "url": "https://www.happyplaceofficial.co.uk/pages/happy-place-book-club-fearne-cotton",
+      "meets": "online",
+      "place": "",
+      "tag": "Happy Place Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Solace in Winter",
+          "author": "Mary Lawson",
+          "googleId": "tgDTEQAAQBAJ",
+          "pages": 320,
+          "readBy": "2026-12-31",
+          "source": "https://www.happyplaceofficial.co.uk/pages/happy-place-book-club-fearne-cotton"
+        }
+      ]
+    },
+    {
+      "id": "natalies-book-club",
+      "name": "Natalie's Book Club",
+      "about": "Natalie Portman's monthly pick, shared on Instagram.",
+      "url": "https://www.instagram.com/natsbookclub/",
+      "meets": "online",
+      "place": "",
+      "tag": "Natalie's Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Flâneuse",
+          "author": "Lauren Elkin",
+          "googleId": "vkCAswEACAAJ",
+          "pages": 336,
+          "readBy": "2026-12-31",
+          "source": "https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/101944-book-club-picks-december-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "belletrist",
+      "name": "Belletrist",
+      "about": "A monthly pick from Emma Roberts and Karah Preiss.",
+      "url": "https://www.belletrist.com/",
+      "meets": "online",
+      "place": "",
+      "tag": "Belletrist",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Switzy",
+          "author": "Emma Cline",
+          "googleId": "O3mtEQAAQBAJ",
+          "pages": 352,
+          "readBy": "2026-12-31",
+          "source": "https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/101944-book-club-picks-december-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "teatime-book-club",
+      "name": "TeaTime Book Club",
+      "about": "A monthly pick from TeaTime Pictures, Dakota Johnson's production company, shared on Instagram.",
+      "url": "https://www.instagram.com/teatime.pictures/",
+      "meets": "online",
+      "place": "",
+      "tag": "TeaTime Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Food Is a Feeling",
+          "author": "Carla Lalli",
+          "googleId": "e2DBEQAAQBAJ",
+          "pages": 272,
+          "readBy": "2026-12-31",
+          "source": "https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/101944-book-club-picks-december-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "katie-couric-book-club",
+      "name": "Katie Couric Book Club",
+      "about": "Katie Couric's monthly pick, with a live chat with the author on Substack.",
+      "url": "https://katiecouric.com/entertainment/book-guide/katie-couric-book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "Katie Couric Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Fetal Position",
+          "author": "Carolyn Huynh",
+          "googleId": "znff0QEACAAJ",
+          "pages": 256,
+          "readBy": "2026-12-17",
+          "source": "https://www.yahoo.com/entertainment/celebrity/interviews/articles/katie-couric-69-reveals-her-161006362.html"
+        }
+      ]
+    },
+    {
+      "id": "jeselnik-book-club",
+      "name": "Jeselnik Book Club",
+      "about": "Comedian Anthony Jeselnik's monthly pick. Readers send in questions for a discussion video at the end of the month.",
+      "url": "https://anthonyjeselnik.com/the-jeselnik-book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "Jeselnik Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "The Heart in Winter",
+          "author": "Kevin Barry",
+          "googleId": "molJEQAAQBAJ",
+          "pages": 256,
+          "readBy": "2026-12-21",
+          "source": "https://anthonyjeselnik.com/the-jeselnik-book-club"
+        }
+      ]
+    },
+    {
+      "id": "audacious-book-club",
+      "name": "The Audacious Book Club",
+      "about": "Roxane Gay's monthly pick, discussed in her newsletter, The Audacity, and in a live conversation with the author.",
+      "url": "https://audacity.substack.com/s/the-audacious-book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "The Audacious Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "The Spirits",
+          "author": "Bonnie Jo Campbell",
+          "googleId": "65nW0QEACAAJ",
+          "pages": 256,
+          "readBy": "2026-12-16",
+          "source": "https://audacity.substack.com/p/introducing-the-spirits-by-bonnie"
+        }
+      ]
+    },
+    {
+      "id": "the-stacks-book-club",
+      "name": "The Stacks Book Club",
+      "about": "Traci Thomas and a guest discuss one book on The Stacks podcast, on the last Wednesday of every month.",
+      "url": "https://www.thestackspodcast.com/book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "The Stacks Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "I Who Have Never Known Men",
+          "author": "Jacqueline Harpman",
+          "googleId": "TOiLzgEACAAJ",
+          "pages": 184,
+          "readBy": "2026-12-30",
+          "source": "https://www.thestackspodcast.com/book-club"
+        }
+      ]
+    },
+    {
+      "id": "mocha-girls-read",
+      "name": "Mocha Girls Read",
+      "about": "A book club for Black women who love to read. Members vote on the monthly pick, and chapters meet in cities across the US.",
+      "url": "https://mochagirlsread.com/",
+      "meets": "both",
+      "place": "Chapters in 14 US cities",
+      "tag": "Mocha Girls Read",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "The Trouble with Hating You",
+          "author": "Sajni Patel",
+          "googleId": "eqpeyQEACAAJ",
+          "pages": 352,
+          "readBy": "2026-12-31",
+          "source": "https://mochagirlsread.com/december-2026-monthly-book-selection-the-trouble-with-hating-you-by-sajni-patel/"
+        }
+      ]
+    },
+    {
+      "id": "subtle-asian-book-club",
+      "name": "Subtle Asian Book Club",
+      "about": "An online book club that reads Asian authors, with a book of the month and a Discord.",
+      "url": "https://www.subtleasianbookclub.com/",
+      "meets": "online",
+      "place": "",
+      "tag": "Subtle Asian Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Three Holidays and a Wedding",
+          "author": "Uzma Jalaluddin and Marissa Stapley",
+          "googleId": "VyWlEAAAQBAJ",
+          "pages": 384,
+          "readBy": "2026-12-31",
+          "source": "https://www.subtleasianbookclub.com/upcoming-books"
+        }
+      ]
+    },
+    {
+      "id": "eclectix-the-book-club",
+      "name": "Eclectix The Book Club",
+      "about": "A club that reads across genres, with Black authors as its top priority. It meets in person in Louisville and online.",
+      "url": "https://introtoeclecticism.com/book-club",
+      "meets": "both",
+      "place": "Louisville, KY",
+      "tag": "Eclectix The Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Ghalen: A Romance in Black",
+          "author": "Walter Mosley",
+          "googleId": "n3GN0QEACAAJ",
+          "pages": 368,
+          "readBy": "2026-12-28",
+          "source": "https://www.introtoeclecticism.com/blog/octnovdecpicks"
+        }
+      ]
+    },
+    {
+      "id": "scifri-book-club",
+      "name": "SciFri Book Club",
+      "about": "Science Friday's book club reads one science book over about two months, with a weekly reading schedule and online meetings.",
+      "url": "https://www.sciencefriday.com/scifri-book-club/",
+      "meets": "online",
+      "place": "",
+      "tag": "SciFri Book Club",
+      "picks": [
+        {
+          "month": "2026-11",
+          "title": "The Comfort of Crows: A Backyard Year",
+          "author": "Margaret Renkl",
+          "googleId": "lWSMzwEACAAJ",
+          "pages": 288,
+          "readBy": "2026-12-20",
+          "assignments": [
+            { "stop": 232, "due": "2026-12-13", "label": "“The Season of Making Ready” to “Because I Can’t Stop Drinking in the Light”" },
+            { "stop": 266, "due": "2026-12-20", "label": "“The Lazarus Snail” to “Author’s Note”" }
+          ],
+          "source": "https://www.sciencefriday.com/sf-books/the-comfort-of-crows/"
+        },
+        {
+          "month": "2027-01",
+          "title": "On the Equality of All Things",
+          "author": "Carlo Rovelli",
+          "googleId": "hvMCEgAAQBAJ",
+          "pages": 192,
+          "readBy": "2027-02-21",
+          "assignments": [
+            { "stop": 26, "due": "2027-01-10", "label": "Preface and Lesson One: The Relational Structure of Reality" },
+            { "stop": 46, "due": "2027-01-17", "label": "Lesson Two: From Inside the Circle" },
+            { "stop": 78, "due": "2027-01-24", "label": "Lesson Three: Spacetime Is a Quantum Process" },
+            { "stop": 98, "due": "2027-01-31", "label": "Lesson Four: Inhabiting the Flow of Time" },
+            { "stop": 122, "due": "2027-02-07", "label": "Lesson Five: What Exists?" },
+            { "stop": 144, "due": "2027-02-14", "label": "Lesson Six: Without Certainty or Foundations" },
+            { "stop": 168, "due": "2027-02-21", "label": "Afterword: How Does Science Work?" }
+          ],
+          "source": "https://www.sciencefriday.com/sf-books/on-the-equality-of-all-things/"
+        }
+      ]
+    },
+    {
+      "id": "kuow-book-club",
+      "name": "KUOW Book Club",
+      "about": "The book club of KUOW, Seattle's public radio station. It reads one book a month with ties to the Pacific Northwest.",
+      "url": "https://www.kuow.org/books",
+      "meets": "online",
+      "place": "",
+      "tag": "KUOW Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Evelyn in Transit",
+          "author": "David Guterson",
+          "googleId": "xute0QEACAAJ",
+          "pages": 256,
+          "readBy": "2026-12-28",
+          "source": "https://www.kuow.org/2026-12-01/kuow-book-clubs-december-pick-evelyn-in-transit-david-guterson"
+        }
+      ]
+    },
+    {
+      "id": "inklings-book-club",
+      "name": "Inklings Book Club",
+      "about": "Jack Edwards's book club, read and discussed in the Fable app.",
+      "url": "https://fable.co/club/inklings-book-club-with-jack-edwards-467578424343",
+      "meets": "online",
+      "place": "",
+      "tag": "Inklings Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Advent",
+          "author": "Gunnar Gunnarsson",
+          "googleId": "iDQP0QEACAAJ",
+          "pages": 112,
+          "readBy": "2026-12-31",
+          "source": "https://fable.co/club/inklings-book-club-with-jack-edwards-467578424343"
+        }
+      ]
+    },
+    {
+      "id": "literally-dead-book-club",
+      "name": "Literally Dead Book Club",
+      "about": "A mostly monthly club for mystery, thriller and horror novels, hosted by BooksandLala with a live show on YouTube.",
+      "url": "https://www.instagram.com/literallydeadclub/",
+      "meets": "online",
+      "place": "",
+      "tag": "Literally Dead Book Club",
+      "picks": [
+        {
+          "month": "2026-11",
+          "title": "Home for the Homicides",
+          "author": "Elle Cosimano and Hannah Morrissey",
+          "googleId": "686fEQAAQBAJ",
+          "pages": 316,
+          "readBy": "2026-12-31",
+          "source": "https://bookriot.com/biggest-book-club-picks-november-2026/"
+        }
+      ]
+    },
+    {
+      "id": "sapph-lit",
+      "name": "Sapph-Lit",
+      "about": "A book club for sapphic books, with a monthly pick, a Discord and events in New York.",
+      "url": "https://www.instagram.com/sapphlit/",
+      "meets": "both",
+      "place": "New York, NY",
+      "tag": "Sapph-Lit",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Mortal Follies",
+          "author": "Alexis Hall",
+          "googleId": "ZnWiEAAAQBAJ",
+          "pages": 416,
+          "readBy": "2026-12-31",
+          "source": "https://www.threads.com/@sapphlit"
+        }
+      ]
+    },
+    {
+      "id": "target-book-club",
+      "name": "Target Book Club",
+      "about": "The retailer's monthly book club pick.",
+      "url": "https://www.target.com/c/target-book-club/-/N-5deed",
+      "meets": "online",
+      "place": "",
+      "tag": "Target Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "The Memory of Borrowed Books",
+          "author": "Meg Anderson",
+          "googleId": "3vbE0QEACAAJ",
+          "pages": 352,
+          "readBy": "2026-12-31",
+          "source": "https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/101944-book-club-picks-december-2026.html"
+        }
+      ]
+    },
+    {
+      "id": "vogue-book-club",
+      "name": "Vogue Book Club",
+      "about": "Vogue's book club. Editors choose a book and write about it as readers follow along.",
+      "url": "https://www.vogue.com/tag/misc/vogue-book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "Vogue Book Club",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "Mrs. Dalloway",
+          "author": "Virginia Woolf",
+          "googleId": "",
+          "readBy": "2026-12-14",
+          "source": "https://www.vogue.com/article/vogue-book-club-mrs-dalloway-announcement"
+        }
+      ]
+    },
+    {
+      "id": "tough-guy-book-club",
+      "name": "Tough Guy Book Club",
+      "about": "A network of men's book clubs that meet in local pubs. Every chapter reads the same book and meets on the first Wednesday of the month, except in January.",
+      "url": "https://toughguybookclub.com/",
+      "meets": "in-person",
+      "place": "",
+      "tag": "TGBC",
+      "picks": [
+        {
+          "month": "2026-12",
+          "title": "The City & The City",
+          "author": "China Miéville",
+          "googleId": "-4z2XfD2cXUC",
+          "pages": 336,
+          "readBy": "2027-02-03",
+          "source": "https://toughguybookclub.com/the_city_the_city"
+        }
+      ]
+    },
+    {
+      "id": "barnes-and-noble-book-club",
+      "name": "Barnes & Noble Book Club",
+      "about": "The bookseller's book club pick.",
+      "url": "https://www.barnesandnoble.com/b/books/book-club-selections/barnes-noble-book-club/_/N-29Z8q8Z2q6q",
+      "place": "",
+      "tag": "Barnes & Noble Book Club",
+      "picks": []
+    },
+    {
+      "id": "libby-reads",
+      "name": "Libby Reads",
+      "about": "A free book club in Libby, the library app. For about two weeks at a time, participating libraries lend the same book to everyone, with no wait list.",
+      "url": "https://www.libbylife.com/libby-reads",
+      "meets": "online",
+      "place": "",
+      "tag": "Libby Reads",
+      "picks": []
+    }
+  ],
+  "screen": [
+    {
+      "id": "you-deserve-each-other",
+      "title": "You Deserve Each Other",
+      "kind": "movie",
+      "season": "",
+      "platform": "Prime Video",
+      "date": "2027-01-06",
+      "datePrecision": "day",
+      "tag": "You Deserve Each Other",
+      "book": { "title": "You Deserve Each Other", "author": "Sarah Hogle", "googleId": "EQfWDwAAQBAJ", "pages": 384 },
+      "readBy": "2027-01-06",
+      "source": "https://www.hercampus.com/culture/you-deserve-each-other-trailer-release-date-cast/"
+    },
+    {
+      "id": "bride-of-the-barrier-master",
+      "title": "Bride of the Barrier Master",
+      "kind": "show",
+      "season": "",
+      "platform": "Netflix",
+      "date": "2027-01-06",
+      "datePrecision": "day",
+      "tag": "Bride of the Barrier Master",
+      "book": { "title": "Bride of the Barrier Master, Vol. 1", "author": "Kureha", "googleId": "-FhVzwEACAAJ", "pages": 208 },
+      "readBy": "2027-01-06",
+      "source": "https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-january-2027/"
+    },
+    {
+      "id": "criminal",
+      "title": "Criminal",
+      "kind": "show",
+      "season": "",
+      "platform": "Prime Video",
+      "date": "2027-01-13",
+      "datePrecision": "day",
+      "tag": "Criminal",
+      "book": { "title": "Criminal, Vol. 1: Coward", "author": "Ed Brubaker and Sean Phillips", "googleId": "52jK0AEACAAJ", "pages": 144 },
+      "readBy": "2027-01-13",
+      "source": "https://tvline.com/2307650/criminal-release-date-prime-video-trailer-charlie-hunnam-adria-arjona-emilia-clarke"
+    },
+    {
+      "id": "3-body-problem-season-2",
+      "title": "3 Body Problem",
+      "kind": "show",
+      "season": "Season 2",
+      "platform": "Netflix",
+      "date": "2027-01-14",
+      "datePrecision": "day",
+      "tag": "3 Body Problem",
+      "book": { "title": "The Dark Forest", "author": "Cixin Liu", "googleId": "dB0CswEACAAJ", "pages": 528 },
+      "readBy": "2027-01-14",
+      "source": "https://www.netflix.com/tudum/articles/3-body-problem-renewed"
+    },
+    {
+      "id": "grown-ups",
+      "title": "Grown Ups",
+      "kind": "show",
+      "season": "",
+      "platform": "Netflix",
+      "date": "2027-01-14",
+      "datePrecision": "day",
+      "tag": "Grown Ups",
+      "book": { "title": "Grown Ups", "author": "Marian Keyes", "googleId": "PO5eEAAAQBAJ", "pages": 552 },
+      "readBy": "2027-01-14",
+      "source": "https://www.netflix.com/tudum/articles/grown-ups-series-release-date-cast-photos-news"
+    },
+    {
+      "id": "children-of-blood-and-bone",
+      "title": "Children of Blood and Bone",
+      "kind": "movie",
+      "season": "",
+      "platform": "In theaters",
+      "date": "2027-01-15",
+      "datePrecision": "day",
+      "tag": "Children of Blood and Bone",
+      "book": { "title": "Children of Blood and Bone", "author": "Tomi Adeyemi", "googleId": "JETRtAEACAAJ", "pages": 560 },
+      "readBy": "2027-01-15",
+      "source": "https://www.thewrap.com/creative-content/movies/children-of-blood-and-bone-trailer-paramount/"
+    },
+    {
+      "id": "neuromancer",
+      "title": "Neuromancer",
+      "kind": "show",
+      "season": "",
+      "platform": "Apple TV",
+      "date": "2027-01-22",
+      "datePrecision": "day",
+      "tag": "Neuromancer",
+      "book": { "title": "Neuromancer", "author": "William Gibson", "googleId": "IDFfMPW32hQC", "pages": 336 },
+      "readBy": "2027-01-22",
+      "source": "https://www.apple.com/tv-pr/news/2026/07/apple-tvs-highly-anticipated-cyberpunk-series-neuromancer-hacks-into-san-diego-comic-con-with-first-ever-teaser/"
+    },
+    {
+      "id": "our-fault-london",
+      "title": "Our Fault: London",
+      "kind": "movie",
+      "season": "",
+      "platform": "Prime Video",
+      "date": "2027-01-22",
+      "datePrecision": "day",
+      "tag": "Our Fault: London",
+      "book": { "title": "Our Fault", "author": "Mercedes Ron", "googleId": "5ZjEzwEACAAJ", "pages": 448 },
+      "readBy": "2027-01-22",
+      "source": "https://www.aboutamazon.com/news/entertainment/our-fault-london-prime-video"
+    },
+    {
+      "id": "babylon-berlin-season-5",
+      "title": "Babylon Berlin",
+      "kind": "show",
+      "season": "Season 5",
+      "platform": "MHz Choice",
+      "date": "2027-02-01",
+      "datePrecision": "month",
+      "tag": "Babylon Berlin",
+      "book": { "title": "The March Fallen", "author": "Volker Kutscher", "googleId": "nNtozQEACAAJ" },
+      "readBy": "2027-02-01",
+      "source": "https://mhzchoice.com/babylon-berlin-season-5-premieres-february-2027-in-the-u-s-and-canada-on-mhz-choice/"
+    },
+    {
+      "id": "remain",
+      "title": "Remain",
+      "kind": "movie",
+      "season": "",
+      "platform": "In theaters",
+      "date": "2027-02-05",
+      "datePrecision": "day",
+      "tag": "Remain",
+      "book": { "title": "Remain", "author": "Nicholas Sparks with M. Night Shyamalan", "googleId": "o-dMEQAAQBAJ", "pages": 352 },
+      "readBy": "2027-02-05",
+      "source": "https://www.thewrap.com/creative-content/movies/m-night-shyamalan-movie-remain-moves-release-dates/"
+    },
+    {
+      "id": "narnia-the-magicians-nephew",
+      "title": "Narnia: The Magician's Nephew",
+      "kind": "movie",
+      "season": "",
+      "platform": "In theaters",
+      "date": "2027-02-12",
+      "datePrecision": "day",
+      "tag": "Narnia: The Magician's Nephew",
+      "book": { "title": "The Magician's Nephew", "author": "C. S. Lewis", "googleId": "9wynPVLnhDAC", "pages": 208 },
+      "readBy": "2027-02-12",
+      "source": "https://www.netflix.com/tudum/articles/narnia-release-date"
+    },
+    {
+      "id": "the-age-of-innocence",
+      "title": "The Age of Innocence",
+      "kind": "show",
+      "season": "",
+      "platform": "Netflix",
+      "date": "2027-02-18",
+      "datePrecision": "day",
+      "tag": "The Age of Innocence",
+      "book": { "title": "The Age of Innocence", "author": "Edith Wharton", "googleId": "djGgDwAAQBAJ", "pages": 368 },
+      "readBy": "2027-02-18",
+      "source": "https://www.netflix.com/tudum/articles/the-age-of-innocence-limited-series-edith-wharton-cast-photos"
+    },
+    {
+      "id": "presumed-innocent-season-2",
+      "title": "Presumed Innocent",
+      "kind": "show",
+      "season": "Season 2",
+      "platform": "Apple TV",
+      "date": "2027-02-19",
+      "datePrecision": "day",
+      "tag": "Presumed Innocent",
+      "book": { "title": "Dissection of a Murder", "author": "Jo Murray", "googleId": "IoB5EQAAQBAJ", "pages": 416 },
+      "readBy": "2027-02-19",
+      "source": "https://www.apple.com/tv-pr/news/2026/11/apple-tvs-presumed-innocent-returns-for-thrilling-new-season-starring-and-executive-produced-by-emmy-award-winner-rachel-brosnahan-and-also-starring-emmy-award-winner-matthew-rhys-on-friday-february-19-2027/"
+    },
+    {
+      "id": "a-knight-of-the-seven-kingdoms-season-2",
+      "title": "A Knight of the Seven Kingdoms",
+      "kind": "show",
+      "season": "Season 2",
+      "platform": "HBO",
+      "date": "2027-02-21",
+      "datePrecision": "day",
+      "tag": "A Knight of the Seven Kingdoms",
+      "book": { "title": "A Knight of the Seven Kingdoms", "author": "George R. R. Martin", "googleId": "q9LMDwAAQBAJ", "pages": 368 },
+      "readBy": "2027-02-21",
+      "source": "https://www.thewrap.com/culture-lifestyle/culture/a-knight-of-the-seven-kingdoms-season-2-trailer-premiere-date/"
+    },
+    {
+      "id": "the-nightingale",
+      "title": "The Nightingale",
+      "kind": "movie",
+      "season": "",
+      "platform": "In theaters",
+      "date": "2027-03-19",
+      "datePrecision": "day",
+      "tag": "The Nightingale",
+      "book": { "title": "The Nightingale", "author": "Kristin Hannah", "googleId": "G3iyEAAAQBAJ", "pages": 608 },
+      "readBy": "2027-03-19",
+      "source": "https://www.thewrap.com/creative-content/movies/dakota-and-elle-fanning-the-nightingale-march-2027/"
+    },
+    {
+      "id": "kennedy",
+      "title": "Kennedy",
+      "kind": "show",
+      "season": "",
+      "platform": "Netflix",
+      "date": "2027-03-25",
+      "datePrecision": "day",
+      "tag": "Kennedy",
+      "book": { "title": "JFK: Coming of Age in the American Century, 1917-1956", "author": "Fredrik Logevall", "googleId": "01LCDwAAQBAJ", "pages": 816 },
+      "readBy": "2027-03-25",
+      "source": "https://www.netflix.com/tudum/articles/kennedy-series-plot-release-date-news"
+    }
+  ]
+}
