@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' https://books.google.com https://books.googleusercontent.com https://covers.openlibrary.org https://pageplan.goatcounter.com; connect-src https://www.googleapis.com https://openlibrary.org https://pageplan.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>List your book club · Page Plan</title>
 <!-- pageplan.co/clubs/submit: organizers send in their club for a Book Club listing (Page Plan 2.0).
      Submissions go to a Google Apps Script web app (SUBMIT_URL in submit.js) that adds a row to a
-     Google Sheet for review. The script lives in page-plan-marketing/forms, not here. -->
+     Google Sheet for review. The script lives in page-plan-marketing/forms, not here.
+     The Content-Security-Policy above names everything the page may load or talk to: its own
+     files, GoatCounter (count.js and the count), Google Books and Open Library (search and
+     covers), and the Apps Script web app. No inline script; the form can only be sent by submit.js. -->
 <meta name="robots" content="noindex">
 <meta name="description" content="List your book club on Page Plan for free. Members see the current book and read-by date and plan their pages a day.">
 <meta name="apple-itunes-app" content="app-id=6833728486">
@@ -119,7 +123,7 @@
   @media (max-width: 880px) { .preview { position: static; } }
   [hidden] { display: none !important; }
 </style>
-<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap wide">
@@ -254,8 +258,8 @@
   </fieldset>
 
   <div class="hp" aria-hidden="true">
-    <label for="website">Leave this empty</label>
-    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    <label for="leaveBlank">Leave this empty</label>
+    <input type="text" id="leaveBlank" name="leaveBlank" tabindex="-1" autocomplete="off">
   </div>
 
   <div class="send">
@@ -319,6 +323,7 @@
 
 <script src="/assets/share-code.js"></script>
 <script src="/clubs/submit/share-link.js"></script>
+<script src="/clubs/submit/rules.js"></script>
 <script src="/clubs/submit/submit.js"></script>
 </body>
 </html>

@@ -10,6 +10,8 @@ const SUBMIT_URL = "";
   var loadedAt = Date.now();
   var MAX_MEETINGS = 20;
   var buildShareLink = window.PagePlanShareLink.buildCompactLink;
+  var Rules = window.PagePlanFormRules;      // the link, email and reply rules shared with the script
+  var coverUrl = window.PagePlanShareCode.coverUrl;  // covers only from Google Books or Open Library
 
   function $(id) { return document.getElementById(id); }
   function val(id) { return $(id).value.trim(); }
@@ -67,10 +69,7 @@ const SUBMIT_URL = "";
     if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[^\s/]+\.[^\s/]+/.test(v)) this.value = "https://" + v;
     update();
   });
-  function validLink(v) {
-    if (!/^https?:\/\//i.test(v)) return false;
-    try { var u = new URL(v); return /\./.test(u.hostname); } catch (e) { return false; }
-  }
+  // The link is sent the way new URL() writes it (https only, no user:password@): Rules.clubLink.
 
   // ---- Book: Google Books search, or typed in. ----
   var book = { mode: "search", id: "", title: "", author: "", thumb: "" };
@@ -146,14 +145,12 @@ const SUBMIT_URL = "";
       });
   }
 
-  function https(u) { return u ? String(u).replace(/^http:\/\//i, "https://") : ""; }
-
   function fromGoogle(item) {
     var v = item.volumeInfo || {};
     if (!v.title) return null;
     return { id: item.id, title: v.title + (v.subtitle ? ": " + v.subtitle : ""), author: (v.authors || []).join(", "),
              year: (v.publishedDate || "").slice(0, 4), pages: v.pageCount > 0 ? v.pageCount : null,
-             thumb: https(v.imageLinks && v.imageLinks.smallThumbnail) };
+             thumb: coverUrl(v.imageLinks && v.imageLinks.smallThumbnail) };
   }
 
   function fromOpenLibrary(doc) {
@@ -161,7 +158,7 @@ const SUBMIT_URL = "";
     return { id: "", title: doc.title + (doc.subtitle ? ": " + doc.subtitle : ""), author: (doc.author_name || []).slice(0, 3).join(", "),
              year: doc.first_publish_year ? String(doc.first_publish_year) : "",
              pages: doc.number_of_pages_median > 0 ? doc.number_of_pages_median : null,
-             thumb: doc.cover_i ? "https://covers.openlibrary.org/b/id/" + encodeURIComponent(doc.cover_i) + "-M.jpg" : "" };
+             thumb: doc.cover_i ? coverUrl("https://covers.openlibrary.org/b/id/" + encodeURIComponent(doc.cover_i) + "-M.jpg") : "" };
   }
 
   function showResults(results) {
@@ -305,12 +302,12 @@ const SUBMIT_URL = "";
     if (!meet) need("meet", "Choose how your club meets.");
     if (meet !== "Online" && val("city").length > 80) need("city", "Keep the city or region to 80 characters.");
     var link = val("clubLink");
-    if (link && !validLink(link)) need("clubLink", "Enter a full web address, starting with https://");
+    if (link && !Rules.clubLink(link)) need("clubLink", "Enter a full web address, starting with https://");
 
     if (!val("organizerName")) need("organizerName", "Add your name.");
     var email = val("organizerEmail");
     if (!email) need("organizerEmail", "Add your email, so we can confirm your listing.");
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) need("organizerEmail", "That email doesn’t look right.");
+    else if (!Rules.validEmail(email)) need("organizerEmail", "That email doesn’t look right.");
 
     if (!bookTitle()) need(book.mode === "manual" ? "bookTitle" : "bookSearch",
       book.mode === "manual" ? "Add the book’s title." : "Search for your book and pick it, or type it in.");
@@ -489,7 +486,7 @@ const SUBMIT_URL = "";
       description: val("description"),
       meet: meet,
       city: meet === "Online" ? "" : val("city"),
-      clubLink: val("clubLink"),
+      clubLink: Rules.clubLink(val("clubLink")),
       organizerName: val("organizerName"),
       organizerEmail: val("organizerEmail"),
       bookTitle: bookTitle(),
@@ -500,7 +497,7 @@ const SUBMIT_URL = "";
       assignments: cleanMeetings(pages),
       notes: val("notes"),
       shareLink: currentLink,
-      website: $("website").value,
+      leaveBlank: $("leaveBlank").value,  // the hidden field people never see; the script drops anything that fills it
       loadedAt: loadedAt,
       sentAt: Date.now()
     };
@@ -514,13 +511,16 @@ const SUBMIT_URL = "";
       body: JSON.stringify(payload),
       redirect: "follow"
     }).then(function (res) {
-      return res.text().then(function (text) {
-        var json = null;
-        try { json = JSON.parse(text); } catch (err) { json = null; }
-        if (res.ok || (json && json.ok)) return;
-        throw new Error("HTTP " + res.status);
-      });
-    }).then(function () {
+      return res.text();
+    }).then(function (text) {
+      // Sent only when the script says so. Apps Script answers 200 for {"ok":false} and for its
+      // own error pages too, so the status alone proves nothing.
+      var answer = Rules.reply(text);
+      if (!answer.ok) {
+        failed(answer.reason ? answer.reason + " If that doesn’t seem right, email help@pageplan.co."
+                             : "Try again in a few minutes, or email help@pageplan.co.");
+        return;
+      }
       $("form").hidden = true;
       $("thanks").hidden = false;
       $("thanks").focus();
@@ -528,10 +528,14 @@ const SUBMIT_URL = "";
         window.goatcounter.count({ path: "club-submit", title: "Club submitted", event: true });
       }
     }).catch(function () {
+      failed("Check your connection and try again, or email help@pageplan.co.");
+    });
+
+    function failed(what) {
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit for review";
-      $("sendNote").textContent = "That didn’t go through. Check your connection and try again, or email help@pageplan.co.";
-    });
+      $("sendNote").textContent = "That didn’t go through. " + what;
+    }
   });
 
   update();
