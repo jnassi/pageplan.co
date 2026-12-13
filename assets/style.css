@@ -117,6 +117,27 @@ li { margin: 0.35em 0; }
 .lst .rows li span:last-child { color: var(--muted); white-space: nowrap; }
 .lst > .note { margin: 28px 0 0; }
 .lst > .lede + .note { margin-top: 0; }
+/* Search and chips on the two indexes (assets/listings-filter.js shows them; without it they stay hidden). */
+.lst [hidden] { display: none !important; }
+.lst .filter { margin: 28px 0 0; }
+.lst .filter label { display: block; font-weight: 600; font-size: 0.95rem; margin: 0 0 6px; }
+.lst .filter-search { display: flex; gap: 10px; align-items: center; }
+.lst .filter input { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; font: 1rem var(--sans); color: var(--ink);
+                     background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px; min-height: 44px; }
+.lst .filter input::placeholder { color: var(--muted); opacity: 1; }
+.lst .filter input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.lst .filter input:focus-visible, .lst .filter button:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+.lst .filter-clear { font: 600 0.95rem var(--sans); color: var(--green-bright); background: none; border: 0; padding: 10px 6px;
+                     min-height: 44px; cursor: pointer; }
+.lst .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.lst .filter-name { font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 2px; }
+.lst .filter-chip { font: 600 0.9rem var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line);
+                    border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+.lst .filter-chip:hover { border-color: var(--green-bright); }
+.lst .filter-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+.lst .filter-count { color: var(--muted); font-size: 0.92rem; margin: 12px 0 0; }
+.lst .filter + .items { margin-top: 14px; }
+.lst .filter-empty { margin: 14px 0 28px; }
 @media (max-width: 600px) {
   .lst .page-title { font-size: 1.9rem; }
   .lst .item { padding: 14px; gap: 12px; }
