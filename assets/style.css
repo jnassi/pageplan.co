@@ -82,6 +82,14 @@ li { margin: 0.35em 0; }
 }
 .get { text-align: center; padding: 8px 0 16px; }
 
+/* A screenshot in the text (/2.0/): centered, with a caption. The images carry their own
+   green background, which reads on the paper and on the dark palette alike. */
+.figure { margin: 28px auto 32px; }
+.figure img { border-radius: 18px; margin: 0 auto; }
+.figure.narrow { max-width: 440px; }
+.figure figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 10px; text-align: center; }
+.figure.hero-shot { margin: 32px auto 0; }
+
 /* Book Clubs and Movies & Shows (/clubs/, /movies/): pages built from listings.json */
 .lst .page-title { font-size: 2.2rem; margin: 40px 0 8px; }
 .lst .crumbs { margin: 28px 0 -28px; font-size: 0.92rem; }
