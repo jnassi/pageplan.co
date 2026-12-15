@@ -1,7 +1,7 @@
 // pageplan.co/android: sends the sign-up to the Apps Script web app
 // (page-plan-marketing/forms/android-testers.gs), which adds a Sheet row and emails help@pageplan.co.
 // SUBMIT_URL is that web app's /exec URL. While it's empty, the form says to email instead.
-const SUBMIT_URL = "";
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzT4ma-8JDxYBidF0RCzLh45rHj28CBG4kS__oduJM-W9WHkK1wutjix_moEl88GsTL/exec";
 
 (function () {
   "use strict";
