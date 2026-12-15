@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' https://pageplan.goatcounter.com; connect-src https://pageplan.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Test Page Plan for Android</title>
+<!-- pageplan.co/android: sign up for the Android test. Replaces "ask to join the Google Group",
+     which people on work accounts couldn't get through (Dec 15, 2026).
+     Sign-ups go to a Google Apps Script web app (SUBMIT_URL in signup.js) that adds a row to the
+     "Page Plan — Android Testers" Sheet and emails help@pageplan.co. The script lives in
+     page-plan-marketing/forms/android-testers.gs, not here. No inline script. -->
+<meta name="description" content="Page Plan for Android is in testing. Sign up and you'll be added to the test, then you can install it from the Play Store.">
+<meta property="og:title" content="Test Page Plan for Android">
+<meta property="og:description" content="Page Plan for Android is in testing. Sign up to try it before it's on Google Play.">
+<meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pageplan.co/android/">
+<link rel="canonical" href="https://pageplan.co/android/">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  :root { --error: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --error: #f2a9a3; } }
+  .narrow { max-width: 560px; }
+  .narrow h1 { margin: 40px 0 10px; font-size: 2.1rem; line-height: 1.15; }
+  .steps { padding-left: 1.2em; margin: 14px 0 0; }
+  .steps li { margin: 0 0 6px; }
+  form, .done { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 20px 20px 8px; margin: 24px 0 18px; }
+  .field { margin: 0 0 16px; }
+  .field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 0.88rem; margin: 5px 0 0; }
+  input[type=email], input[type=text] { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+  [aria-invalid=true] { border-color: var(--error) !important; }
+  .err { color: var(--error); font-size: 0.9rem; font-weight: 600; margin: 6px 0 0; }
+  .err:empty { display: none; }
+  .btn { font: 600 1rem var(--sans); border-radius: 99px; padding: 10px 22px; min-height: 44px; cursor: pointer;
+         border: 1px solid var(--green); background: var(--green); color: var(--paper); }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .done h2 { margin: 0 0 8px; font-size: 1.4rem; }
+  .small { color: var(--muted); font-size: 0.9rem; }
+</style>
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon.png" alt="">Page Plan</a>
+  <nav><a href="/clubs/">Book Clubs</a><a href="/movies/">Movies &amp; Shows</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+
+<main class="wrap narrow">
+  <h1>Test Page Plan for Android</h1>
+  <p>Page Plan for Android is in testing before it goes on Google Play. Here's how to get it:</p>
+  <ol class="steps">
+    <li>Sign up below.</li>
+    <li>I add you to the test by hand, usually within a day, and email you.</li>
+    <li>You tap <strong>Become a tester</strong> and install Page Plan from the Play Store.</li>
+  </ol>
+
+  <form id="signup" novalidate>
+    <div class="field">
+      <label for="email">Your Google account</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-hint email-err">
+      <p class="hint" id="email-hint">The one your phone's Play Store uses, usually a Gmail address. Work accounts often can't join outside tests, so use a personal one if you can.</p>
+      <p class="err" id="email-err"></p>
+    </div>
+    <div class="field">
+      <label for="name">Your name <span class="opt">(optional)</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
+    </div>
+    <div class="field">
+      <label for="notes">Anything else? <span class="opt">(optional)</span></label>
+      <input type="text" id="notes" name="notes" maxlength="300" placeholder="Like how you heard about it">
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="leaveBlank">Leave this empty</label>
+      <input type="text" id="leaveBlank" name="leaveBlank" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" id="send">Sign me up</button>
+    </div>
+    <p class="err" id="form-err" role="alert"></p>
+    <p class="small">Your address is only used to add you to the test and to email you about it. <a href="/privacy/#android-testers">Privacy</a></p>
+  </form>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <h2>Thanks, you're on the list.</h2>
+    <p>I add testers by hand, usually within a day. Then you'll get an email from help@pageplan.co with the link to install it.</p>
+  </div>
+
+  <p class="small">Already added? On your phone, open <a href="https://play.google.com/apps/testing/com.jnassi.pageplan" data-goatcounter-click="android-page-optin">the test link</a>, tap Become a tester, then install Page Plan from the Play Store. Questions: <a href="mailto:help@pageplan.co">help@pageplan.co</a>.</p>
+</main>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="/">Page Plan</a>
+    <a href="/clubs/">Book Clubs</a>
+    <a href="/movies/">Movies &amp; Shows</a>
+    <a href="/help/">Help</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:help@pageplan.co">help@pageplan.co</a>
+  </div>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club. Google Play is a trademark of Google LLC.</p>
+</div></footer>
+<script src="signup.js"></script>
+</body>
+</html>
