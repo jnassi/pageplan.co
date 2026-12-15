@@ -69,7 +69,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzT4ma-8JDxYBidF0RCz
       done.hidden = false;
       done.focus();
       if (window.goatcounter && typeof window.goatcounter.count === "function") {
-        window.goatcounter.count({ path: "android-signup", title: "Android tester signed up", event: true });
+        window.goatcounter.count({ path: "android-signed-up", title: "Android tester signed up", event: true });
       }
     }).catch(function () {
       failed("That didn't go through. Check your connection and try again, or email help@pageplan.co.");
