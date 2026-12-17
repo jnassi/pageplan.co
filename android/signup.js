@@ -47,7 +47,8 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzT4ma-8JDxYBidF0RCz
       name: $("name").value.trim(),
       notes: $("notes").value.trim(),
       leaveBlank: $("leaveBlank").value,  // hidden; the script drops anything that fills it
-      loadedAt: loadedAt
+      loadedAt: loadedAt,
+      sentAt: Date.now()  // the script compares this with loadedAt (both this device's clock), not its own
     };
     fetch(SUBMIT_URL, {
       method: "POST",

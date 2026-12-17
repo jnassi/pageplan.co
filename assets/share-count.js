@@ -54,7 +54,11 @@
 
   var script = document.createElement("script");
   script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
+  // A fixed version, checked by hash: a changed file won't run (and then nothing is counted).
+  // v5 is the first with get_data, which start() needs. Hash from goatcounter.com/help/countjs-versions.
+  script.src = "https://gc.zgo.at/count.v5.js";
+  script.crossOrigin = "anonymous";
+  script.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
   script.setAttribute("data-goatcounter", "https://pageplan.goatcounter.com/count");
   script.addEventListener("load", function () { whenParsed(start); });
   document.head.appendChild(script);

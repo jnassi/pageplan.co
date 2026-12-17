@@ -244,13 +244,26 @@
     return result;
   }
 
+  // Runs of spaces squeezed to one and the length capped before any pattern sees the text: the
+  // edition pattern takes cubic time on a long run of spaces (a looked-up title is anyone's input).
+  // The page keeps only 300 characters of the result anyway.
+  var MAX_TITLE = 300;
+  function bounded(text) {
+    var s = String(text || "").replace(/\s{2,}/g, " ");
+    if (s.length > MAX_TITLE) {
+      s = s.slice(0, MAX_TITLE);
+      if (/[\uD800-\uDBFF]$/.test(s)) s = s.slice(0, -1);  // don't keep half of a surrogate pair
+    }
+    return s;
+  }
+
   function fullTitle(title, subtitle) {
-    var base = String(title || "");
+    var base = bounded(title);
     var colon = base.lastIndexOf(":");
     if (colon >= 0 && isClubLabel(base.slice(colon + 1).trim())) base = base.slice(0, colon).trim();
     var cleaned = withoutEdition(base);
     var t = cleaned || base;
-    var sub = String(subtitle || "").trim();
+    var sub = bounded(subtitle).trim();
     if (!sub) return t;
     if (/^(an? )?(novel|novella|memoir|thriller|mystery|romance|story|novel in stories)( \(.*\))?$/i.test(sub)) return t;
     if (isClubLabel(sub) || !withoutEdition(sub)) return t;
