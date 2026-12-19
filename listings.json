@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-19",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -520,6 +520,16 @@
       "meets": "online",
       "place": "",
       "tag": "Libby Reads",
+      "picks": []
+    },
+    {
+      "id": "fantastic-strangelings",
+      "name": "Fantastic Strangelings Book Club",
+      "about": "Jenny Lawson's monthly pick from her Nowhere Bookshop in San Antonio, usually a new hardcover from a voice you might not know yet.",
+      "url": "https://nowherebookshop.com/fantastic-strangelings-book-club",
+      "meets": "online",
+      "place": "",
+      "tag": "Fantastic Strangelings",
       "picks": []
     }
   ],
