@@ -25,8 +25,6 @@ const BOOKS_KEY = "AIzaSyCzZ0sBr0UTnNqXJayphHMUg3HFHJc8kv4";
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
 
-  $("open").href = Code.BASE + code;
-
   // The tab's title stays "A reading plan for you": the book's name goes on the page only, never
   // into the title (which analytics and browser history would both pick up).
   function showBook(title, author) {
