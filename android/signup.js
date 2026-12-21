@@ -7,7 +7,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzT4ma-8JDxYBidF0RCz
   "use strict";
   var loadedAt = Date.now();
   // One address, nothing that would split it in two (the same pattern as EMAIL in the script).
-  var EMAIL = /^[^\s@,;:<>()\[\]\\"]+@[^\s@,;:<>()\[\]\\"]+\.[^\s@,;:<>()\[\]\\".]+$/;
+  var EMAIL = /^[^\s@,;:<>()\[\]\\"]+@[^\s@,;:<>()\[\]\\"\/?#]+\.[^\s@,;:<>()\[\]\\"\/?#.]+$/;  // no / ? # after the @, so an address cannot look like a link
   var READABLE = /^[A-Za-z0-9 .,:;'’()\/@-]+$/;  // only show the script's own short sentences
   function $(id) { return document.getElementById(id); }
   var form = $("signup"), send = $("send"), email = $("email"), formErr = $("form-err");
@@ -47,7 +47,8 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzT4ma-8JDxYBidF0RCz
       name: $("name").value.trim(),
       notes: $("notes").value.trim(),
       leaveBlank: $("leaveBlank").value,  // hidden; the script drops anything that fills it
-      loadedAt: loadedAt
+      loadedAt: loadedAt,
+      sentAt: Date.now()  // the script compares this with loadedAt (both this device's clock), not its own
     };
     fetch(SUBMIT_URL, {
       method: "POST",
