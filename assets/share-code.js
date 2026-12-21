@@ -250,11 +250,11 @@
   // Runs of spaces squeezed to one and the length capped before any pattern sees the text: the
   // edition pattern takes cubic time on a long run of spaces (a looked-up title is anyone's input).
   // The page keeps only 300 characters of the result anyway.
-  var MAX_TITLE = 300;
+  var MAX_CLEANUP = 300;  // its own name: MAX_TITLE above is the link's 200-byte title limit
   function bounded(text) {
     var s = String(text || "").replace(/\s{2,}/g, " ");
-    if (s.length > MAX_TITLE) {
-      s = s.slice(0, MAX_TITLE);
+    if (s.length > MAX_CLEANUP) {
+      s = s.slice(0, MAX_CLEANUP);
       if (/[\uD800-\uDBFF]$/.test(s)) s = s.slice(0, -1);  // don't keep half of a surrogate pair
     }
     return s;
