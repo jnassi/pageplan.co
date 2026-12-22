@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="origin">
+<title>About Page Plan</title>
+<meta name="description" content="Why Page Plan was built, who built it, and how it works.">
+<meta name="apple-itunes-app" content="app-id=6833728486">
+<meta property="og:title" content="About Page Plan">
+<meta property="og:description" content="How many pages a day to finish on time. Free for iPhone and iPad.">
+<meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
+<meta property="og:url" content="https://pageplan.co/about/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="me" href="https://mastodon.social/@pageplanapp">
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon.png" alt="">Page Plan</a>
+  <nav><a href="/clubs/">Book Clubs</a><a href="/movies/">Movies &amp; Shows</a><a href="/about/">About</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+
+<main><div class="wrap">
+<section class="hero">
+  <img class="icon" src="/assets/img/icon.png" alt="">
+  <h1>About Page Plan</h1>
+  <p class="tagline">The math I was doing by hand before book club, turned into an app.</p>
+</section>
+
+<div class="callout"><p>📚 <a href="https://www.jnassi.com/introducing-page-plan/" data-goatcounter-click="story-post">Read the story behind Page Plan</a> on my blog.</p></div>
+
+<div class="callout note">
+<p><strong>A note on who did what.</strong> Page Plan was built with <a href="https://claude.com/claude-code">Claude Code</a>, Anthropic's AI coding tool, and Claude did the heavy lifting. It wrote essentially all of the code: the reading-plan math, the iPhone and iPad app and the Android app, iCloud sync, book lookup, reminders, Daily Pace and reading goals, and the widgets. It also made the App Store screenshots and drafted this page. My part was the idea, the decisions (who it's for, what "behind" and "ahead" should mean, audiobooks by time and e-books by percent), testing everything on my own iPhone, iPad and Pixel with the books I'm actually reading, and the stories that are mine to tell. When this page says "I," that's me; most of the building was Claude. <em>Jason Nassi</em></p>
+</div>
+
+<p>It started as <em>Reading Pace Planner</em>, then <em>Reading Planner</em>, until the iPhone Home Screen cut that to "ReadingPla…". So it became Page Plan.</p>
+
+<h2>Why it had to be built</h2>
+
+<h3>I was doing this math by hand</h3>
+<p>I organize two book clubs, the Tahoe Book Club and the Denver chapter of the Tough Guy Book Club. For months, I'd been working out my reading plans by hand. Eventually I started asking Claude: <em>Today is Sunday, the book is 323 pages, I'm on page 17, we meet Saturday. How much do I need to read each day to finish on time?</em> Then I'd fall behind, and ask again.</p>
+<p>Page Plan is that conversation, turned into an app anyone can use.</p>
+
+<h3>Reading apps track what you've read, not what's left</h3>
+<p>The reading apps I've tried are good at logging books and counting toward a yearly goal. None of them answers the deadline question: <em>given today's date and the page I'm on, what do I read tonight?</em> That's the only question I care about in the weeks and days leading up to the next book club meeting.</p>
+
+<h3>The math is simple until it isn't</h3>
+<p>Pages left divided by days left is one line. The details are what make it useful:</p>
+<ul>
+  <li><strong>Today counts.</strong> If it's 9 PM and you haven't read yet, today is still a reading day.</li>
+  <li><strong>Today's target holds still.</strong> It's set from where you started the day, so reading doesn't move the finish line while you're reading.</li>
+  <li><strong>It rounds up,</strong> so you never come up a page short on the last night.</li>
+  <li><strong>You finish the day before.</strong> By default the plan wraps up the day before the due date, so the meeting isn't your last reading day. One switch changes that.</li>
+  <li><strong>"Behind" means behind your original plan,</strong> not yesterday's. Miss three days and it shows all three.</li>
+</ul>
+
+<h2>How it works (the short version)</h2>
+<p>Page Plan is a native SwiftUI app. Your books live in SwiftData on the device and sync through your private iCloud database. There's no Page Plan server at all. The plan is worked out on the device every time you open a book. Book lookup asks Google Books directly from your phone, falling back to Open Library. Reminders are notifications scheduled on the device, and the widgets read the same data the app does.</p>
+<p>Page Plan for Android is its own native app, written in Kotlin with Jetpack Compose, with the same plan math. Your books stay on the phone and in your own Google backup. It's coming soon to Google Play, and it's <a href="/android/" data-goatcounter-click="android-signup-about">in testing now</a>.</p>
+
+<h2>A personal project</h2>
+<p>Page Plan is my first iOS app, and Page Plan for Android, coming soon, is my first Android app. I built it for my own book clubs and opened it up to anyone. Expect the occasional rough edge, and <a href="/help/">tell me</a> when you find one.</p>
+
+<p style="margin-top:32px"><a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=about&amp;mt=8" data-goatcounter-click="app-store-about"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a></p>
+<p class="badge-note">Free for iPhone and iPad. No ads, no account. Android is coming soon. <a href="/">See what Page Plan does</a>.</p>
+</div></main>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="https://www.instagram.com/pageplanapp" data-goatcounter-click="instagram">Instagram</a>
+    <a href="https://www.facebook.com/pageplanapp" data-goatcounter-click="facebook">Facebook</a>
+    <a href="https://www.threads.com/@pageplanapp" data-goatcounter-click="threads">Threads</a>
+    <a href="https://bsky.app/profile/pageplan.co" data-goatcounter-click="bluesky">Bluesky</a>
+    <a rel="me" href="https://mastodon.social/@pageplanapp" data-goatcounter-click="mastodon">Mastodon</a>
+    <a href="mailto:help@pageplan.co">help@pageplan.co</a>
+    <a href="/clubs/">Book Clubs</a>
+    <a href="/movies/">Movies &amp; Shows</a>
+    <a href="/about/">About</a>
+    <a href="/help/">Help</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+</div></footer>
+</body>
+</html>
