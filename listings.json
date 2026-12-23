@@ -133,26 +133,6 @@
       ]
     },
     {
-      "id": "belletrist",
-      "name": "Belletrist",
-      "about": "A monthly pick from Emma Roberts and Karah Preiss.",
-      "url": "https://www.belletrist.com/",
-      "meets": "online",
-      "place": "",
-      "tag": "Belletrist",
-      "picks": [
-        {
-          "month": "2026-12",
-          "title": "Switzy",
-          "author": "Emma Cline",
-          "googleId": "O3mtEQAAQBAJ",
-          "pages": 352,
-          "readBy": "2026-12-31",
-          "source": "https://www.publishersweekly.com/pw/by-topic/industry-news/bookselling/article/101944-book-club-picks-december-2026.html"
-        }
-      ]
-    },
-    {
       "id": "teatime-book-club",
       "name": "TeaTime Book Club",
       "about": "A monthly pick from TeaTime Pictures, Dakota Johnson's production company, shared on Instagram.",
@@ -416,26 +396,6 @@
       ]
     },
     {
-      "id": "literally-dead-book-club",
-      "name": "Literally Dead Book Club",
-      "about": "A mostly monthly club for mystery, thriller and horror novels, hosted by BooksandLala with a live show on YouTube.",
-      "url": "https://www.instagram.com/literallydeadclub/",
-      "meets": "online",
-      "place": "",
-      "tag": "Literally Dead Book Club",
-      "picks": [
-        {
-          "month": "2026-11",
-          "title": "Home for the Homicides",
-          "author": "Elle Cosimano and Hannah Morrissey",
-          "googleId": "686fEQAAQBAJ",
-          "pages": 316,
-          "readBy": "2026-12-31",
-          "source": "https://bookriot.com/biggest-book-club-picks-november-2026/"
-        }
-      ]
-    },
-    {
       "id": "sapph-lit",
       "name": "Sapph-Lit",
       "about": "A book club for sapphic books, with a monthly pick, a Discord and events in New York.",
@@ -476,16 +436,6 @@
       ]
     },
     {
-      "id": "vogue-book-club",
-      "name": "Vogue Book Club",
-      "about": "Vogue's book club. Editors choose a book and write about it as readers follow along.",
-      "url": "https://www.vogue.com/tag/misc/vogue-book-club",
-      "meets": "online",
-      "place": "",
-      "tag": "Vogue Book Club",
-      "picks": []
-    },
-    {
       "id": "tough-guy-book-club",
       "name": "Tough Guy Book Club",
       "about": "A network of men's book clubs that meet in local pubs. Every chapter reads the same book and meets on the first Wednesday of the month, except in January.",
@@ -522,16 +472,6 @@
       "meets": "online",
       "place": "",
       "tag": "Libby Reads",
-      "picks": []
-    },
-    {
-      "id": "fantastic-strangelings",
-      "name": "Fantastic Strangelings Book Club",
-      "about": "Jenny Lawson's monthly pick from her Nowhere Bookshop in San Antonio, usually a new hardcover from a voice you might not know yet.",
-      "url": "https://nowherebookshop.com/fantastic-strangelings-book-club",
-      "meets": "online",
-      "place": "",
-      "tag": "Fantastic Strangelings",
       "picks": []
     }
   ],
