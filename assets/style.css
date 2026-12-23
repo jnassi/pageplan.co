@@ -75,10 +75,11 @@ li { margin: 0.35em 0; }
   body { font-size: 17px; }
   .hero h1 { font-size: 2.2rem; }
   .shots { grid-template-columns: 1fr; max-width: 300px; margin: 28px auto; }
-  .top nav a { margin-left: 12px; }
-  /* Four links don't fit beside the name on a phone: they take a row of their own. */
+  /* Five links don't fit beside the name on a phone: they take a row of their own, and wrap
+     only between links, never inside one ("Movies & Shows" stays on one line). */
   .top .wrap { height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 2px; }
-  .top nav a:first-child { margin-left: 0; }
+  .top nav { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+  .top nav a { margin-left: 0; white-space: nowrap; font-size: 0.9rem; }
 }
 .get { text-align: center; padding: 8px 0 16px; }
 
