@@ -443,12 +443,13 @@
       "about": "A network of men's book clubs that meet in local pubs. Every chapter reads the same book and meets on the first Wednesday of the month, except in January.",
       "url": "https://toughguybookclub.com/",
       "meets": "in-person",
-      "place": "",
+      "place": "Chapters in 200+ cities around the world",
       "tag": "TGBC",
       "featured": "2026-12",
       "picks": [
         {
           "month": "2026-12",
+          "monthLabel": "Dec/Jan",
           "title": "The City & The City",
           "author": "China Miéville",
           "googleId": "-4z2XfD2cXUC",
