@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="origin">
+<title>Page Plan: rate the book and the spice</title>
+<!-- pageplan.co/spice: where the "How spicy is your current read?" ad lands (Dec 2026). A real
+     page, not a redirect, for the reason in meta/index.html. The App Store link carries ct=spice,
+     so App Store Connect counts what this ad brings in. The six lines match the Instagram post. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Rate the book and the spice separately, down to the quarter pepper, and get a few pages a day for the book you're on. Free for iPhone and iPad.">
+<meta property="og:title" content="Page Plan: rate the book and the spice">
+<meta property="og:description" content="Two ratings for every book, down to the quarter pepper. Free for iPhone and iPad.">
+<meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pageplan.co/spice/">
+<link rel="canonical" href="https://pageplan.co/spice/">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .shot { max-width: 300px; margin: 28px auto 0; }
+  .shot img { border-radius: 18px; border: 1px solid var(--line); }
+  .points { max-width: 520px; margin: 32px auto 0; }
+  .hero.wrap { padding: 28px 20px 8px; }
+  .hero .icon { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 14px; }
+  .hero .pitch { margin: 12px auto 22px; }
+  .spice { max-width: 440px; margin: 0 auto 28px; padding: 18px 20px 20px; text-align: left;
+           background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  .spice .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
+  .spice .score { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+  .spice .count { min-width: 2.4em; text-align: right; }
+  .peppers { position: relative; display: inline-block; white-space: nowrap; line-height: 1.3; }
+  .peppers i { position: relative; display: inline-block; font-style: normal; }
+  .peppers i::before { content: "\1F336\FE0F"; filter: grayscale(1); opacity: .3; }
+  .peppers i::after { content: "\1F336\FE0F"; position: absolute; left: 0; top: 0; clip-path: inset(0 calc(100% - var(--f, 0%)) 0 0); }
+  .spice input { width: 100%; height: 44px; margin: 4px 0 0; accent-color: var(--green-bright); cursor: pointer; }
+  .spice .says { margin: 0; min-height: 1.6em; font: 700 1.2rem/1.4 var(--serif); color: var(--green); }
+</style>
+<script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon.png" alt="">Page Plan</a>
+  <nav><a href="/about/">About</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+
+<main>
+<section class="hero wrap">
+  <img class="icon" src="/assets/img/icon.png" alt="Page Plan app icon">
+  <h1>How spicy is it?</h1>
+  <p class="pitch">Five stars says it's good. It doesn't say whether you can read it on the bus. Page Plan rates the book and the spice separately, down to the quarter pepper.</p>
+  <div class="spice" hidden>
+    <div class="row"><label for="spice">Spice</label><span class="score"><span class="peppers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="count" aria-hidden="true">3.25</span></span></div>
+    <input id="spice" type="range" min="0" max="5" step="0.25" value="3.25">
+    <p class="says"></p>
+  </div>
+  <!-- Android visitors (about half of the ad's clicks, Dec 7) get the Android test instead of a
+       dead end; shown by the script at the bottom. -->
+  <div class="callout android" hidden style="text-align:left;max-width:520px;margin:0 auto 24px">
+    <p><strong>On Android?</strong> Page Plan for Android is planned for Google Play in early January. It's in testing now, and you can get it early:</p>
+    <ol style="margin:10px 0 0">
+      <li><a href="/android/" data-goatcounter-click="spice-android-signup">Sign up for the test</a> with the Google account on your phone.</li>
+      <li>When I email you that you're in, tap <strong>Become a tester</strong> and install Page Plan from the Play Store.</li>
+    </ol>
+  </div>
+  <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=spice&amp;mt=8" data-goatcounter-click="spice-app-store">
+    <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
+  <p class="badge-note">Free for iPhone and iPad. No ads, no account.</p>
+  <div class="shot"><img src="/assets/img/iphone-2.0-5.jpg" alt="Page Plan showing A Court of Thorns and Roses finished, rated 4.75 with a heart-eyes face, and 3.25 chili peppers on the Spice scale" width="644" height="1400"></div>
+</section>
+
+<div class="wrap points">
+  <ul>
+    <li><strong>Two scales:</strong> one for the book, one for the spice. Turn the second on in Settings, under Ratings.</li>
+    <li><strong>Your emoji, your words:</strong> write what each number means, from 0 to 5.</li>
+    <li><strong>Share the verdict:</strong> finish a book and send a card with the cover and both ratings.</li>
+    <li><strong>A few pages a day:</strong> say when you want to finish, and Page Plan does the math.</li>
+    <li><strong>A 2027 goal:</strong> yearly and monthly, in books, pages or hours.</li>
+  </ul>
+  <div class="get">
+    <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=spice&amp;mt=8" data-goatcounter-click="spice-app-store-bottom">
+      <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
+  </div>
+  <p class="note" style="text-align:center">On Android? It's planned for Google Play in early January. <a href="/android/" data-goatcounter-click="spice-android-signup-bottom">Join the test now</a>.</p>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="/">Page Plan</a>
+    <a href="/about/">About</a>
+    <a href="/help/">Help</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:help@pageplan.co">help@pageplan.co</a>
+  </div>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+</div></footer>
+<script>
+  // The pepper slider from the post. Without JavaScript it stays hidden.
+  (function () {
+    var says = ['They shook hands', 'There was a look', 'There was only one bed', 'The door did not stay closed',
+                'Do not read this on the bus', 'Hide it from your mother-in-law'];
+    var box = document.querySelector('.spice'), input = box.querySelector('input');
+    function show() {
+      var v = Number(input.value), line = says[Math.floor(v)];
+      box.querySelectorAll('.peppers i').forEach(function (p, i) {
+        p.style.setProperty('--f', Math.max(0, Math.min(1, v - i)) * 100 + '%');
+      });
+      box.querySelector('.count').textContent = String(v);
+      box.querySelector('.says').textContent = line;
+      input.setAttribute('aria-valuetext', v + ' out of 5: ' + line);
+    }
+    input.addEventListener('input', show);
+    show();
+    box.hidden = false;
+  })();
+  if (/android/i.test(navigator.userAgent)) {
+    document.querySelector('.android').hidden = false;
+  }
+</script>
+</body>
+</html>
