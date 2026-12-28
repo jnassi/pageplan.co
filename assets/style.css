@@ -112,6 +112,16 @@ li { margin: 0.35em 0; }
 .lst .featured .items { margin: 14px 0 0; }
 .lst .featured .item { border: 2px solid var(--green); }
 .lst .featured .about { margin: 6px 0 0; }
+@media (min-width: 700px) {
+  /* Two to a row, with each line of one card level with the same line of the other. */
+  .lst .featured .items { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .lst .featured .item { display: grid; grid-template-columns: 64px 1fr; grid-row: span 6; grid-template-rows: subgrid; gap: 0 16px; margin-bottom: 14px; }
+  .lst .featured .body { display: contents; }
+  .lst .featured .body > * { grid-column: 2; min-width: 0; }
+  .lst .featured .tile { grid-column: 1; grid-row: 1 / span 6; }
+  .lst .featured h3 { grid-row: 1; } .lst .featured .meta { grid-row: 2; } .lst .featured .about { grid-row: 3; }
+  .lst .featured .book { grid-row: 4; } .lst .featured .when { grid-row: 5; } .lst .featured .actions { grid-row: 6; }
+}
 .lst .all-clubs { margin-top: 36px; }
 .lst .all-clubs + .filter { margin-top: 12px; }
 .lst .tile { display: flex; align-items: center; justify-content: center; width: 64px; min-width: 64px; height: 96px;
