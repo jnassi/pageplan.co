@@ -102,9 +102,18 @@ li { margin: 0.35em 0; }
 .lst .item { display: flex; gap: 16px; align-items: flex-start; margin: 0; background: var(--card);
              border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
 .lst .body { min-width: 0; flex: 1; }
-.lst .item h2 { font-size: 1.3rem; margin: 0; overflow-wrap: anywhere; }
-.lst .item h2 a { color: var(--ink); text-decoration: none; }
-.lst .item h2 a:hover { color: var(--green-bright); }
+.lst .item h2, .lst .item h3 { font-size: 1.3rem; margin: 0; overflow-wrap: anywhere; }
+.lst .item h2 a, .lst .item h3 a { color: var(--ink); text-decoration: none; }
+.lst .item h2 a:hover, .lst .item h3 a:hover { color: var(--green-bright); }
+/* Clubs that sent us their own pick, above the full list. */
+.lst .featured { margin: 32px 0 0; }
+.lst .featured h2, .lst .all-clubs { font-size: 1.5rem; margin: 0 0 6px; }
+.lst .featured .note { margin: 0; }
+.lst .featured .items { margin: 14px 0 0; }
+.lst .featured .item { border: 2px solid var(--green); }
+.lst .featured .about { margin: 6px 0 0; }
+.lst .all-clubs { margin-top: 36px; }
+.lst .all-clubs + .filter { margin-top: 12px; }
 .lst .tile { display: flex; align-items: center; justify-content: center; width: 64px; min-width: 64px; height: 96px;
              border-radius: 6px; font: 700 2rem var(--serif); color: var(--green);
              background: color-mix(in srgb, var(--green) 14%, var(--card)); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
