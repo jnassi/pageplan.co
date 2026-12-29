@@ -142,5 +142,35 @@ const BOOKS_KEY = "AIzaSyCzZ0sBr0UTnNqXJayphHMUg3HFHJc8kv4";
   });
   stops.hidden = !plan.assignments.length;
 
+  // Open this book in Page Plan: pageplan://s#CODE, the app's own link (2.1). A page can't open the
+  // app with a link to its own site. An iPad's Safari says it's a Mac, but a Mac has no touch screen.
+  var ua = navigator.userAgent;
+  var android = /Android/.test(ua);
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if ((android || apple) && /^[A-Za-z0-9_-]+$/.test(code)) {
+    $("open").href = "pageplan://s#" + code;
+    $("openNote").textContent = android
+      ? "Needs the latest version. If it doesn\u2019t open, update Page Plan, then tap the link you were sent."
+      : "Needs the latest version. If Safari says the address is invalid, get or update Page Plan in the App Store, or long-press the link you were sent and choose Open in \u201cPage Plan\u201d.";
+    $("openApp").hidden = false;
+    $("haveIt").hidden = true;
+    // Android does nothing at all when no app answers: go on to the Android page. Not on an iPhone:
+    // Safari puts up a message either way ("Open in Page Plan?", or that the address is invalid), the
+    // page can't tell which, and moving on would take the question away.
+    if (android) $("open").addEventListener("click", function () {
+      var left = false;
+      function leave() { left = true; }
+      document.addEventListener("visibilitychange", leave);
+      window.addEventListener("pagehide", leave);
+      window.addEventListener("blur", leave);  // the app, or a "Leave the browser?" question, is in front
+      setTimeout(function () {
+        document.removeEventListener("visibilitychange", leave);
+        window.removeEventListener("pagehide", leave);
+        window.removeEventListener("blur", leave);
+        if (!left && document.visibilityState === "visible") location.href = "/android/";
+      }, 1500);
+    });
+  }
+
   $("plan").hidden = false;
 })();
