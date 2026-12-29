@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -215,7 +215,7 @@
     {
       "id": "mocha-girls-read",
       "name": "Mocha Girls Read",
-      "about": "A book club for Black women who love to read. Members vote on the monthly pick, and chapters meet in cities across the US.",
+      "about": "A book club for Black women who love to read. Members vote on the monthly pick, and chapters meet in cities across the US. Dates here are the Los Angeles chapter's.",
       "url": "https://mochagirlsread.com/",
       "meets": "both",
       "place": "Chapters in 14 US cities",
@@ -228,7 +228,7 @@
           "author": "Sajni Patel",
           "googleId": "eqpeyQEACAAJ",
           "pages": 352,
-          "readBy": "2026-12-31",
+          "readBy": "2027-01-02",
           "source": "https://mochagirlsread.com/december-2026-monthly-book-selection-the-trouble-with-hating-you-by-sajni-patel/"
         },
         {
