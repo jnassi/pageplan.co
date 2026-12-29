@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -268,6 +268,15 @@
           "pages": 384,
           "readBy": "2027-01-31",
           "source": "https://www.subtleasianbookclub.com/upcoming-books"
+        },
+        {
+          "month": "2027-02",
+          "title": "Intemperance",
+          "author": "Sonora Jha",
+          "googleId": "JoMQ0QEACAAJ",
+          "pages": 304,
+          "readBy": "2027-02-28",
+          "source": "https://www.subtleasianbookclub.com/upcoming-books"
         }
       ]
     },
@@ -295,7 +304,25 @@
           "author": "Paule Marshall",
           "googleId": "aZicEQAAQBAJ",
           "pages": 304,
-          "readBy": "2027-01-31",
+          "readBy": "2027-01-25",
+          "source": "https://www.introtoeclecticism.com/blog/what-are-we-reading-for-q1"
+        },
+        {
+          "month": "2027-02",
+          "title": "Runner",
+          "author": "Ashton Lattimore",
+          "googleId": "_FeTEQAAQBAJ",
+          "pages": 384,
+          "readBy": "2027-02-22",
+          "source": "https://www.introtoeclecticism.com/blog/what-are-we-reading-for-q1"
+        },
+        {
+          "month": "2027-03",
+          "title": "Wells Without Water",
+          "author": "Cebo Campbell",
+          "googleId": "ISLrEQAAQBAJ",
+          "pages": 320,
+          "readBy": "2027-03-29",
           "source": "https://www.introtoeclecticism.com/blog/what-are-we-reading-for-q1"
         }
       ]
@@ -354,6 +381,15 @@
             }
           ],
           "source": "https://www.sciencefriday.com/sf-books/on-the-equality-of-all-things/"
+        },
+        {
+          "month": "2027-03",
+          "title": "When Trees Testify",
+          "author": "Beronda L. Montgomery",
+          "googleId": "YAJgEQAAQBAJ",
+          "pages": 320,
+          "readBy": "2027-04-30",
+          "source": "https://www.sciencefriday.com/sf-books/when-trees-testify/"
         }
       ]
     },
@@ -412,7 +448,7 @@
           "author": "Alexis Hall",
           "googleId": "ZnWiEAAAQBAJ",
           "pages": 416,
-          "readBy": "2026-12-31",
+          "readBy": "2027-01-03",
           "source": "https://www.threads.com/@sapphlit"
         }
       ]
@@ -625,23 +661,6 @@
       "source": "https://www.aboutamazon.com/news/entertainment/our-fault-london-prime-video"
     },
     {
-      "id": "babylon-berlin-season-5",
-      "title": "Babylon Berlin",
-      "kind": "show",
-      "season": "Season 5",
-      "platform": "MHz Choice",
-      "date": "2027-02-01",
-      "datePrecision": "month",
-      "tag": "Babylon Berlin",
-      "book": {
-        "title": "The March Fallen",
-        "author": "Volker Kutscher",
-        "googleId": "nNtozQEACAAJ"
-      },
-      "readBy": "2027-02-01",
-      "source": "https://mhzchoice.com/babylon-berlin-season-5-premieres-february-2027-in-the-u-s-and-canada-on-mhz-choice/"
-    },
-    {
       "id": "remain",
       "title": "Remain",
       "kind": "movie",
@@ -658,6 +677,23 @@
       },
       "readBy": "2027-02-05",
       "source": "https://www.thewrap.com/creative-content/movies/m-night-shyamalan-movie-remain-moves-release-dates/"
+    },
+    {
+      "id": "babylon-berlin-season-5",
+      "title": "Babylon Berlin",
+      "kind": "show",
+      "season": "Season 5",
+      "platform": "MHz Choice",
+      "date": "2027-02-09",
+      "datePrecision": "day",
+      "tag": "Babylon Berlin",
+      "book": {
+        "title": "The March Fallen",
+        "author": "Volker Kutscher",
+        "googleId": "nNtozQEACAAJ"
+      },
+      "readBy": "2027-02-09",
+      "source": "https://www.tellyvisions.org/babylon-berlin-season-5-premiere-date-us/"
     },
     {
       "id": "the-lincoln-lawyer-season-5",
@@ -802,6 +838,24 @@
       },
       "readBy": "2027-03-25",
       "source": "https://www.netflix.com/tudum/articles/kennedy-series-plot-release-date-news"
+    },
+    {
+      "id": "off-campus-season-2",
+      "title": "Off Campus",
+      "kind": "show",
+      "season": "Season 2",
+      "platform": "Prime Video",
+      "date": "2027-04-28",
+      "datePrecision": "day",
+      "tag": "Off Campus",
+      "book": {
+        "title": "The Score",
+        "author": "Elle Kennedy",
+        "googleId": "9v94wwEACAAJ",
+        "pages": 384
+      },
+      "readBy": "2027-04-28",
+      "source": "https://www.aboutamazon.com/news/entertainment/off-campus-hockey-series-prime-video"
     }
   ]
 }
