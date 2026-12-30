@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="origin">
-<title>Page Plan on the App Store</title>
+<title>Get Page Plan</title>
 <meta name="robots" content="noindex">
-<!-- pageplan.co/app: the short link for bios and saying out loud. Counted by GoatCounter, then on to the App Store. -->
+<!-- pageplan.co/app: the short link for bios and saying out loud. Counted by GoatCounter, then on to
+     Google Play from an Android phone and the App Store from anything else. Without JavaScript: the App Store. -->
 <script data-goatcounter="https://pageplan.goatcounter.com/count" async src="//gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
-<meta http-equiv="refresh" content="1; url=https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=link&amp;mt=8">
-<link rel="canonical" href="https://apps.apple.com/app/page-plan/id6833728486">
+<noscript><meta http-equiv="refresh" content="1; url=https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=link&amp;mt=8"></noscript>
+<link rel="canonical" href="https://pageplan.co/app/">
 </head>
 <body style="font:18px -apple-system,system-ui,sans-serif;text-align:center;padding:60px 20px">
-<p>Taking you to <a href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=link&amp;mt=8">Page Plan on the App Store</a>…</p>
+<p id="going">Taking you to Page Plan…</p>
+<p><a id="apple" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=link&amp;mt=8">App Store</a> &nbsp;·&nbsp; <a id="play" href="https://play.google.com/store/apps/details?id=com.jnassi.pageplan&amp;referrer=utm_source%3Dpageplan.co%26utm_medium%3Dweb%26utm_campaign%3Dlink">Google Play</a></p>
+<script>
+  // A second's wait lets the visit be counted first.
+  var store = document.getElementById(/android/i.test(navigator.userAgent) ? 'play' : 'apple');
+  document.getElementById('going').textContent = 'Taking you to Page Plan on ' + (store.id === 'play' ? 'Google Play' : 'the App Store') + '…';
+  setTimeout(function () { location.replace(store.href); }, 1000);
+</script>
 </body>
 </html>

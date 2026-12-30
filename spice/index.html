@@ -9,9 +9,9 @@
      page, not a redirect, for the reason in meta/index.html. The App Store link carries ct=spice,
      so App Store Connect counts what this ad brings in. The six lines match the Instagram post. -->
 <meta name="robots" content="noindex">
-<meta name="description" content="Rate the book and the spice separately, down to the quarter pepper, and get a few pages a day for the book you're on. Free for iPhone and iPad.">
+<meta name="description" content="Rate the book and the spice separately, down to the quarter pepper, and get a few pages a day for the book you're on. Free for iPhone, iPad and Android.">
 <meta property="og:title" content="Page Plan: rate the book and the spice">
-<meta property="og:description" content="Two ratings for every book, down to the quarter pepper. Free for iPhone and iPad.">
+<meta property="og:description" content="Two ratings for every book, down to the quarter pepper. Free for iPhone, iPad and Android.">
 <meta property="og:image" content="https://pageplan.co/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pageplan.co/spice/">
@@ -56,18 +56,13 @@
     <input id="spice" type="range" min="0" max="5" step="0.25" value="3.25">
     <p class="says"></p>
   </div>
-  <!-- Android visitors (about half of the ad's clicks, Dec 7) get the Android test instead of a
-       dead end; shown by the script at the bottom. -->
-  <div class="callout android" hidden style="text-align:left;max-width:520px;margin:0 auto 24px">
-    <p><strong>On Android?</strong> Page Plan for Android is planned for Google Play in early January. It's in testing now, and you can get it early:</p>
-    <ol style="margin:10px 0 0">
-      <li><a href="/android/" data-goatcounter-click="spice-android-signup">Sign up for the test</a> with the Google account on your phone.</li>
-      <li>When I email you that you're in, tap <strong>Become a tester</strong> and install Page Plan from the Play Store.</li>
-    </ol>
-  </div>
+  <div class="badges">
   <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=spice&amp;mt=8" data-goatcounter-click="spice-app-store">
     <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
-  <p class="badge-note">Free for iPhone and iPad. No ads, no account.</p>
+  <a class="badge" href="https://play.google.com/store/apps/details?id=com.jnassi.pageplan&amp;referrer=utm_source%3Dpageplan.co%26utm_medium%3Dweb%26utm_campaign%3Dspice" data-goatcounter-click="spice-google-play">
+    <img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="181" height="54"></a>
+  </div>
+  <p class="badge-note">Free for iPhone, iPad and Android. No ads, no account.</p>
   <div class="shot"><img src="/assets/img/iphone-2.0-5.jpg" alt="Page Plan showing A Court of Thorns and Roses finished, rated 4.75 with a heart-eyes face, and 3.25 chili peppers on the Spice scale" width="644" height="1400"></div>
 </section>
 
@@ -80,10 +75,13 @@
     <li><strong>A 2027 goal:</strong> yearly and monthly, in books, pages or hours.</li>
   </ul>
   <div class="get">
+    <div class="badges">
     <a class="badge" href="https://apps.apple.com/app/apple-store/id6833728486?pt=356023&amp;ct=spice&amp;mt=8" data-goatcounter-click="spice-app-store-bottom">
       <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store"></a>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.jnassi.pageplan&amp;referrer=utm_source%3Dpageplan.co%26utm_medium%3Dweb%26utm_campaign%3Dspice" data-goatcounter-click="spice-google-play-bottom">
+    <img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="181" height="54"></a>
+    </div>
   </div>
-  <p class="note" style="text-align:center">On Android? It's planned for Google Play in early January. <a href="/android/" data-goatcounter-click="spice-android-signup-bottom">Join the test now</a>.</p>
 </div>
 </main>
 
@@ -95,7 +93,7 @@
     <a href="/privacy/">Privacy</a>
     <a href="mailto:help@pageplan.co">help@pageplan.co</a>
   </div>
-  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  <p>Made by <a href="https://www.jnassi.com/">Jason Nassi</a>. Not affiliated with any book club. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Android, Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div></footer>
 <script>
   // The pepper slider from the post. Without JavaScript it stays hidden.
@@ -116,9 +114,6 @@
     show();
     box.hidden = false;
   })();
-  if (/android/i.test(navigator.userAgent)) {
-    document.querySelector('.android').hidden = false;
-  }
 </script>
 </body>
 </html>
