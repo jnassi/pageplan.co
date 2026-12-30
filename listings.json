@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -190,7 +190,17 @@
       "meets": "online",
       "place": "",
       "tag": "The Audacious Book Club",
-      "picks": []
+      "picks": [
+        {
+          "month": "2027-01",
+          "title": "To Grieve Is to Carry Another Time",
+          "author": "Matthew Salesses",
+          "googleId": "GWD-0QEACAAJ",
+          "pages": 224,
+          "readBy": "2027-01-28",
+          "source": "https://audacity.substack.com/p/the-audacious-roundup-a63"
+        }
+      ]
     },
     {
       "id": "the-stacks-book-club",
