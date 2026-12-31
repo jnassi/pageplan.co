@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -212,13 +212,13 @@
       "tag": "The Stacks Book Club",
       "picks": [
         {
-          "month": "2026-12",
-          "title": "I Who Have Never Known Men",
-          "author": "Jacqueline Harpman",
-          "googleId": "TOiLzgEACAAJ",
-          "pages": 184,
-          "readBy": "2026-12-30",
-          "source": "https://www.thestackspodcast.com/book-club"
+          "month": "2027-01",
+          "title": "Circe",
+          "author": "Madeline Miller",
+          "googleId": "0TbJtwEACAAJ",
+          "pages": 416,
+          "readBy": "2027-01-27",
+          "source": "https://www.thestackspodcast.com/2026/12/30/ep-457-i-who-have-never-known-men"
         }
       ]
     },
