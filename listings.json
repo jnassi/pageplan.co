@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -180,7 +180,17 @@
       "meets": "online",
       "place": "",
       "tag": "Jeselnik Book Club",
-      "picks": []
+      "picks": [
+        {
+          "month": "2027-01",
+          "title": "The Hunter",
+          "author": "Richard Stark",
+          "googleId": "Eg5zmAEACAAJ",
+          "pages": 208,
+          "readBy": "2027-01-22",
+          "source": "https://anthonyjeselnik.com/the-jeselnik-book-club"
+        }
+      ]
     },
     {
       "id": "audacious-book-club",
