@@ -806,6 +806,24 @@
       "source": "https://www.thewrap.com/culture-lifestyle/culture/a-knight-of-the-seven-kingdoms-season-2-trailer-premiere-date/"
     },
     {
+      "id": "ballard-season-2",
+      "title": "Ballard",
+      "kind": "show",
+      "season": "Season 2",
+      "platform": "Prime Video",
+      "date": "2027-02-24",
+      "datePrecision": "day",
+      "tag": "Ballard",
+      "book": {
+        "title": "The Waiting",
+        "author": "Michael Connelly",
+        "googleId": "i0eN0AEACAAJ",
+        "pages": 416
+      },
+      "readBy": "2027-02-24",
+      "source": "https://www.michaelconnelly.com/ballard-tv/"
+    },
+    {
       "id": "the-nightingale",
       "title": "The Nightingale",
       "kind": "movie",
