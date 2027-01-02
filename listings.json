@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "clubs": [
     {
       "id": "reeses-book-club",
@@ -415,21 +415,21 @@
     },
     {
       "id": "kuow-book-club",
-      "name": "KUOW Book Club",
-      "about": "The book club of KUOW, Seattle's public radio station. It reads one book a month with ties to the Pacific Northwest.",
+      "name": "KUOW Reads",
+      "about": "The book club of KUOW, Seattle's public radio station, formerly KUOW Book Club. It reads one book a month with ties to the Pacific Northwest.",
       "url": "https://www.kuow.org/books",
       "meets": "online",
       "place": "",
-      "tag": "KUOW Book Club",
+      "tag": "KUOW Reads",
       "picks": [
         {
-          "month": "2026-12",
-          "title": "Evelyn in Transit",
-          "author": "David Guterson",
-          "googleId": "xute0QEACAAJ",
-          "pages": 256,
-          "readBy": "2026-12-28",
-          "source": "https://www.kuow.org/2026-12-01/kuow-book-clubs-december-pick-evelyn-in-transit-david-guterson"
+          "month": "2027-01",
+          "title": "Lake Effect",
+          "author": "Hillary Behrman",
+          "googleId": "dcN70QEACAAJ",
+          "pages": 292,
+          "readBy": "2027-01-25",
+          "source": "https://www.kuow.org/2027-01-01/kuow-reads-lake-effect-by-hillary-behrman"
         }
       ]
     },
@@ -443,12 +443,12 @@
       "tag": "Inklings Book Club",
       "picks": [
         {
-          "month": "2026-12",
-          "title": "Advent",
-          "author": "Gunnar Gunnarsson",
-          "googleId": "iDQP0QEACAAJ",
-          "pages": 112,
-          "readBy": "2026-12-31",
+          "month": "2027-01",
+          "title": "So Long, See You Tomorrow",
+          "author": "William Maxwell",
+          "googleId": "ABcDCSsdtEoC",
+          "pages": 144,
+          "readBy": "2027-01-31",
           "source": "https://fable.co/club/inklings-book-club-with-jack-edwards-467578424343"
         }
       ]
